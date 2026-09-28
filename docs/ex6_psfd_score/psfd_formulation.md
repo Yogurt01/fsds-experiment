@@ -31,7 +31,8 @@ python code/ex6_psfd_score/compute_psfd_scores.py && python code/ex6_psfd_score/
 > Settings A/B/C, the decomposition sees inside the `both_correct` bucket that `KDA_cont` is
 > structurally blind to: within those 381 SciQ items, `D` separates context- from prior-dependent
 > at **AUC 0.772** against `KDA_cont`'s **0.617**, and across all 860 eligible items **0.824 vs
-> 0.549**. The three signals carry real information that the baseline estimator does not.
+> 0.549** (0.818 vs 0.569 once construction leaks are excluded; §15). The three signals carry real
+> information that the baseline estimator does not.
 >
 > **Claim 2 — the specific multiplicative combination `(1−P)·S·max(F,0)` is *not* supported as the
 > way to combine them.** Pre-registered criterion 5 fails on **every** split, by −0.075 to −0.399
@@ -465,6 +466,9 @@ populated categories below control, and is too small and too degraded to interpr
    demonstration only. A non-degenerate |M| ≥ 2 LLM reading needs the Qwen2.5-7B run
    (`RUN_QWEN2.5.md`), which is out of scope here.
 8. **Nothing here is adopted.** The ex2 estimators are untouched and remain the committed method.
+9. **Tier-1 labels include construction leaks.** 14 of SciQ's 115 Tier-1 negatives are items where
+   the counterfactual passage still states the gold answer. Excluding the 30 flagged items narrows
+   `D`'s lead over `KDA_cont` from 0.275 to 0.249 AUC (§15).
 
 ---
 
@@ -741,9 +745,37 @@ intact are Tier 2's within-`both_correct` result (`D` 0.772 vs `KDA_cont` 0.617 
 comparison) and the §5 saturation finding (a comparison of the same quantity across solvers, not a
 ranking of quantities).
 
+## 15. Tier-1 labels and construction leakage
+
+The Setting-C labels Tier 1 is scored against include items where the construction failed: the
+counterfactual passage still states the gold answer in the sentence that answers the question
+([`residual_leakage_rescan.md`](../ex7_counterfactual_construction/residual_leakage_rescan.md)).
+The rescan flags 30 of the 860 SciQ items. 14 carry the ensemble label `prior_dependent` and 14
+`context_dependent`, so they make up 14 of Tier 1's 115 negatives. On them a solver answering gold
+is reading correctly, and `F` is mechanically near zero because the passage barely changed.
+
+SciQ Tier 1, recomputed with ex7's own `block_d_discount` (the no-exclusion row reproduces §3
+exactly):
+
+| | published (669+ / 115−) | leaks excluded (655+ / 101−) | Δ |
+|---|---:|---:|---:|
+| `F` | 0.8987 | 0.8929 | −0.006 |
+| `D` | 0.8241 | 0.8182 | −0.006 |
+| `D′` | 0.8574 | 0.8501 | −0.007 |
+| `KDA_cont` | 0.5494 | 0.5693 | **+0.020** |
+
+**The leaks flattered the C-derived family slightly and penalised `KDA_cont`.** The family-vs-family
+gap (`D` − `KDA_cont`) narrows from 0.275 to 0.249. Claim 1 survives: using Setting C still beats
+not using it by a wide margin. §14 is unaffected — `MarginC`'s sign is the label, whatever the label
+is, so a cleaner label does not make ranking within the C-derived family valid.
+
+Not recomputed: the within-`both_correct` Tier-2 figures, the OBQA splits (not rescanned), and the
+Qwen3-4B run, which uses the identical SciQ passages and so contains the same 30 items.
+
 ## Related
 
 - [`README.md`](../../README.md) §2.4, §6.3 — the hard/soft/exclusion estimators this is compared against
+- [`docs/ex7_counterfactual_construction/residual_leakage_rescan.md`](../ex7_counterfactual_construction/residual_leakage_rescan.md) — the construction-leak flags behind §15
 - [`docs/ex2_counterfactual/counterfactual_experiment_methodology.md`](../ex2_counterfactual/counterfactual_experiment_methodology.md) — Setting C
 - [`docs/ex2_counterfactual/unstable_other_convention.md`](../ex2_counterfactual/unstable_other_convention.md) — the strict convention §6 diverges from
 - [`docs/ex2_counterfactual/e1_counterfactual_llm_scale.md`](../ex2_counterfactual/e1_counterfactual_llm_scale.md) — the Qwen3-4B run and κ = 0.046

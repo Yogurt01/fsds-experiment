@@ -202,7 +202,9 @@ rater involved (§D6): all five counterfactual passages still state the gold ans
 clearly.* This is a measurement-validity problem for ex2's and ex6's
 prior-dependence counts on SciQ that no amount of metric reformulation would have surfaced — only
 a human reading the perturbed passage could. It is a smaller effect than OBQA's (ex7 §11) but it
-is the same class of defect, and SciQ was the split believed clean.
+is the same class of defect, and SciQ was the split believed clean. Across the whole corpus the
+share is lower — 6–12% — because this sample is drawn from the stratum that concentrates failed
+substitutions (§B6.6).
 
 ### B4c. On Q2, F does what it claims — and KDA_cont is inverted
 
@@ -302,10 +304,12 @@ construction artifacts** (§B4b).
    seeing it.
 4. **`none` was never used on Q2.** The escape hatch existed and went unused across 55 items.
 5. **Construct alignment (§B5).** Q1 is a P-proxy, so metrics containing (1−P) are advantaged on it.
-6. **Roughly 30% of `prior_dependent` labels in this sample are construction failures** (§B4b),
-   which is a validity problem for ex2's and ex6's SciQ prior-dependence counts, not for this
-   annotation. It is measured on 55 items and should be re-measured before any headline
-   prior-dependence figure is quoted again.
+6. **Roughly 30% of `prior_dependent` labels in this sample are construction failures** (§B4b) —
+   an in-sample figure, not a corpus one. The sample is stratum A, which concentrates failed
+   substitutions (12.7% of its items are flagged, against 3.6% in B and 2.3% in C). Re-measured
+   across all 860 SciQ items, the artifact share is 6.0–8.2% of pair-level labels and 8.7–12.2% of
+   ensemble labels, a lower bound; corrected corpus figures move by 1.5 pp or less
+   ([`residual_leakage_rescan.md`](../ex7_counterfactual_construction/residual_leakage_rescan.md) §5).
 7. **The Q2 metric comparison (§B4c) has n = 5 in its negative class** and shares a common cause
    with F. Directionally informative, not a result to quote alone.
 8. **Single dataset, single annotator, one week.** SciQ only; OBQA is closed separately (ex7 §11).
@@ -783,7 +787,9 @@ ex7's leakage audit checked `residual_answer_mentions`, whole-phrase exact resid
 For these five items that metric reads 0, and the glued counter catches only 2 of the 5. **It has a
 morphological blind spot: an inflected residual in the answering clause is invisible to it.** That
 is a concrete, fixable gap in the audit, and it is what produced roughly 30% of the
-`prior_dependent` labels in this sample. Flagged, not acted on.
+`prior_dependent` labels in this sample. It has since been acted on: an expanded rescan of all 860
+SciQ passages finds 30 such items (3.5%) and re-measures the corpus figures without them
+([`residual_leakage_rescan.md`](../ex7_counterfactual_construction/residual_leakage_rescan.md)).
 
 ---
 ---

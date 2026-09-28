@@ -731,6 +731,34 @@ Per-model **context-verified accuracy** replaces the headline with-fact numbers:
 | `Riiid/kda-albert-xlarge-v2-race` | 63.5% | **56.6%** |
 | `Riiid/kda-mpnet-base-race` | 90.6% | **85.8%** |
 
+**Correction for construction leakage.** A small number of the rewrites above failed: the passage
+still states the gold answer in the sentence that answers the question — through an inflected form
+(*"immune systems"*), a fused token (*"calledoxidants"*), or a clause the single-surface-form
+substitution never touched. ex2's own residual check cannot see these, because it searches only for
+the surface form the rewriter has just replaced, so it reads 0. An expanded rescan flags **30 of the
+860** eligible items (3.5%), 26 of them on the `exact` tier. A solver that answers gold on such an
+item is reading correctly, yet those items carry `prior_dependent` at **46.7%** (ensemble) against
+**11.6%** elsewhere. With them excluded (830 items):
+
+| Model | prior-dependent share of `both_correct` | Acc$_{wf}$ inflation | context-verified Acc$_{wf}$ |
+|---|---:|---:|---:|
+| `google/t5-small-ssm-nq` | 63.9% → 64.0% | +22.4 → +22.5 pp | 39.4% → 38.9% |
+| `Riiid/kda-scibert-uncased-race` | 31.0% → 30.1% | +9.2 → +8.9 pp | 58.7% → 58.6% |
+| `Riiid/kda-albert-xlarge-v2-race` | 22.3% → 22.6% | +4.1 → +4.2 pp | 56.6% → 55.9% |
+| `Riiid/kda-mpnet-base-race` | 8.2% → 6.7% | +4.0 → +3.3 pp | 85.8% → 86.5% |
+
+Hard retention moves from 70.4% to 71.4%, and soft from 55.4% to 56.1%. The sample-exclusion
+estimator is not recomputed, because its filter is defined on the labels being corrected.
+
+**No conclusion in this section changes** — every figure moves by 1.5 pp or less and the solver
+ordering holds — because the leak is rare. The mechanism is not negligible: where the construction
+leaks, the Setting-C label is systematically wrong in the `prior_dependent` direction, and 6–12% of
+all `prior_dependent` labels sit on such items (a lower bound, since the check is lexical). Rescan,
+validation and per-solver detail:
+[`residual_leakage_rescan.md`](docs/ex7_counterfactual_construction/residual_leakage_rescan.md);
+the five human-confirmed cases:
+[`construction_failure_cases.md`](docs/ex8_independent_labels/construction_failure_cases.md).
+
 ### 6.4. Experiment 1b — RQ1 at modern-LLM scale
 
 `Qwen3-4B-Instruct-2507` under 4-bit NF4 quantisation on a 4GB RTX 3050, scoring the same

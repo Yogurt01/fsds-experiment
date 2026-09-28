@@ -24,6 +24,11 @@ ex2/ex6 artifacts are unmodified.
    counterfactual target *less* surface-guessable than the gold was. And the leakage probe does
    **not** predict which items solvers call `context_dependent` (AUC **0.547**, n+=669/n−=115),
    which is evidence *against* the hypothesis that SciQ's Setting-C labels are surface artifacts.
+   *Qualified by the later residual-leakage rescan:* 30 of 860 SciQ passages (3.5%) still state the
+   gold answer where the question is answered — through an inflected, fused or untouched clause
+   that the whole-word check in §1 cannot see — and those items carry `prior_dependent` at about
+   4× the base rate. The channels this audit measured remain clean; corrected corpus figures move
+   by 1.5 pp or less ([`residual_leakage_rescan.md`](residual_leakage_rescan.md)).
 2. **SciQ is not uniformly clean.** Its 36 `partial` items carry the same defects as OBQA's, at
    4.2% prevalence: only 4/36 coverage 1.0, 69.4% keep unmatched gold words in the perturbed
    passage, F AUC 0.750 against `exact`'s 0.904. `morphological` (16 items across both datasets)
@@ -86,7 +91,7 @@ ex2/ex6 artifacts are unmodified.
 | glued residual | 7 | 0 | **9** | 0 | 0 | **20** |
 | over-substitution (>2 sites) | 170 † | 0 | **2** | 0 | 0 | 0 |
 | unmatched gold remainder survives | — | — | **25/36 (69.4%)** | — | — | 9/97 (9.3%) |
-| **whole-phrase gold leakage** | **0** | **0** | **0** | **0** | **0** | **0** |
+| **whole-phrase gold leakage** ‡ | **0** | **0** | **0** | **0** | **0** | **0** |
 | distractor already in passage | 0 | 0 | 0 | 0 | 0 | 0 |
 
 † Multi-site substitution is **benign on `exact`** — a long extractive passage naturally repeats the
@@ -99,8 +104,15 @@ inflection of the gold by construction. All 16 morphological matches across both
 inspected individually (`lamprey`↔`lampreys`, `favorable trait`↔`favorable traits`, …) and every one
 is a legitimate inflection. The tier is clean.*
 
-**Whole-phrase gold leakage is zero everywhere and no chosen distractor already occurs in its
-passage.** Those two channels are genuinely well-controlled; the defect is fragment-level.
+**No chosen distractor already occurs in its passage** — that channel is genuinely
+well-controlled. The whole-phrase row reads 0 everywhere, but by construction (‡): it does not show
+that the gold answer is gone. On SciQ, 30 of 860 passages still state it.
+
+‡ Whole-word residuals of the **matched surface form only** — the form the substituter has just
+replaced everywhere — so this row is 0 by construction and is not a leakage measure. Inflected,
+fused and clause-level residuals are not counted. An expanded check finds **30 of 860** SciQ
+passages still stating the gold where the question is answered
+([`residual_leakage_rescan.md`](residual_leakage_rescan.md)). OBQA was not rescanned.
 
 ### 1.1 The five mechanical failure modes of `partial` (all 36 SciQ items inspected)
 
@@ -407,6 +419,11 @@ its own quality bar, NOT an improved OBQA Setting-C result.** Concretely:
 | 6 | **Pair-level `unstable_other`** | ≤ 34.5% | ⚠️ **Re-opened — see §5.1.** The original excuse (cause C) is refuted; the real driver is fixable |
 | 7 | SciQ non-regression | eligibility ≥ 97.3%, \|Δ\| within ±5 pp | ✅ Required |
 
+> **Note on criterion 4.** As written it uses the whole-word residual count, which is 0 by
+> construction and cannot fail (§1, ‡). The table is left as fixed. Any future use of it should
+> measure criterion 4 with the expanded residual check (`rescan_residual_leakage.py`), under which
+> SciQ currently stands at 30/860.
+
 **So "success" = criteria 1, 2, 3, 4, 5 and 7 clear.** If **2 or 5** fails, the strategy is rejected
 the way the antonym one was — those two are the load-bearing claims.
 
@@ -527,7 +544,7 @@ The audit branch is closed here. No filter, no rewriter, no changes to
 
 | Finding | Evidence |
 |---|---|
-| **SciQ's construction is sound and needs no discount.** | `exact` 810/810 coverage 1.0; leakage asymmetry **−3.4 pp**; excluding leaking items moves ex6 AUCs by ≤0.004 |
+| **SciQ's construction is sound on every channel this audit measured.** | `exact` 810/810 coverage 1.0; leakage asymmetry **−3.4 pp**; excluding surface-leaking items moves ex6 AUCs by ≤0.004. *Not* sound on gold residuals, which this audit did not measure: 3.5% of passages still state the gold, and a small discount follows (≤1.5 pp on corpus figures; [`residual_leakage_rescan.md`](residual_leakage_rescan.md)) |
 | **SciQ's Setting-C labels are not surface artifacts.** | Well-powered probe test: AUC **0.547**, n+=669/n−=115. If they were, the probe would predict them |
 | **SciQ is not uniformly clean.** | 36 `partial` items: 4/36 coverage 1.0, 69.4% keep unmatched gold words, F AUC 0.750 vs `exact`'s 0.904. Same disease as OBQA at 4.2% prevalence |
 | **`morphological` is clean; the coverage metric is not.** | All 16 inspected; every match a legitimate inflection |
@@ -631,3 +648,4 @@ the finding is auditable by anyone who wants to revisit it.
 - [`docs/ex2_counterfactual/counterfactual_obqa_analysis.md`](../ex2_counterfactual/counterfactual_obqa_analysis.md) — the OBQA fidelity numbers this audit extends
 - [`docs/ex6_psfd_score/psfd_formulation.md`](../ex6_psfd_score/psfd_formulation.md) — Phase 4 eligibility table; §14 circularity (out of scope here)
 - [`docs/ex5_failure_audit/annotation_final_conclusion.md`](../ex5_failure_audit/annotation_final_conclusion.md) — the Task A 13:1 precedent behind §7
+- [`residual_leakage_rescan.md`](residual_leakage_rescan.md) — the expanded gold-residual check that qualifies §0 item 1, §1 and §10.1
