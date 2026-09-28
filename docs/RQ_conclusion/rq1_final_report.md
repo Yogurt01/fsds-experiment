@@ -271,7 +271,9 @@ the human-vs-Qwen3-4B-judge gate passed at κ **0.754**.
 
 **Counterfactual construction artifacts.** **17/57 = 29.8%** of `prior_dependent` pairs in the
 55-item human sample are failed perturbations ([AR] §B4b, §D6). At corpus level, **30 / 860 = 3.5%**
-of SciQ passages still state the gold ([RL] §3). This limits how precisely the counterfactual audit
+of SciQ passages still state the gold, carrying **6.0–8.2%** of pair-level `prior_dependent` labels
+([RL] §3, §5.5); the sample rate is higher because it was drawn from the stratum that concentrates
+failed substitutions. This limits how precisely the counterfactual audit
 is calibrated, but not §2.2, which rests on unannotated full populations.
 
 **Prompting does not restore dynamic range** ([PSR] §3.1, §3.3, §7). Under Qwen3-4B, isolated

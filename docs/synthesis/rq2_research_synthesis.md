@@ -161,7 +161,9 @@ Q2 as built is therefore a **construction-validity instrument**, not yet a metri
   that chain derives from a metric or a Setting-C label. The per-solver ordering reproduces ex2 §6.3
   exactly, with closed-book NQ-finetuned T5 worst at 40%.
 - **~30% of `prior_dependent` labels in the sample are construction artifacts**: 17/57 pair-level
-  [19.5, 42.7], 5 of 16 ensemble-level. Confirmed rater-free in §D6.
+  [19.5, 42.7], 5 of 16 ensemble-level. Confirmed rater-free in §D6. This is an in-sample figure:
+  the sample is the stratum that concentrates failed substitutions, and across the corpus the share
+  is 6–12%, a lower bound (ex7-rescan §5.5).
 
 **Reliability (ESTABLISHED).** Block κ **0.870** (30 items) passes the pre-registered gate;
 full-sample κ **0.680** (100 items), quoted alongside as the plan requires. Both annotators read the
@@ -295,7 +297,7 @@ pipeline must be a no-op on the controls, which is itself a check.
 
 **Criterion:** ≥ 50% of pair-level `prior_dependent` labels on the flagged set change class, **and**
 the control set moves by ≤ 5 pp. If the flagged set moves and the controls do not, H1 holds and the
-~30% artifact figure is causal. **If both move, or neither does, H1 is rejected** and §4.4's
+artifact share (~30% in-sample, 6–12% corpus-level) is causal. **If both move, or neither does, H1 is rejected** and §4.4's
 enrichment must be restated as an association — which would also weaken ex8 §B4b.
 
 Reuses the committed encoder ensemble; roughly 60 items × 4 solvers, no new inference infrastructure.
@@ -359,7 +361,7 @@ not a trend. It should be reported as a mechanism, not a dose-response curve.
 | `F` is at chance against independent Q1 labels (0.490, ρ −0.103) | **ESTABLISHED** (holds under both annotators) |
 | The `F` vs `KDA_cont` head-to-head is inconclusive and not power-limited (41/80, p 0.911) | **ESTABLISHED** |
 | 20.0% human-grounded prior-override [15.0, 26.1] | **ESTABLISHED** (both annotators) |
-| ~30% of `prior_dependent` labels in the Q2 sample are construction artifacts | **ESTABLISHED** as an association; rater-free on all 5 items; **causality is O3** |
+| ~30% of `prior_dependent` labels in the Q2 sample are construction artifacts; 6–12% across the corpus | **ESTABLISHED** as an association; rater-free on all 5 items; the corpus share is a lexical lower bound; **causality is O3** |
 | `(1−P)` annihilates `D` at LLM scale (88.1% exact zeros, AUC 0.600 vs 0.997) | **ESTABLISHED** |
 | Expanded check flags 30/860 (3.5%); 25 invisible to both existing counters; 26 on `exact` | **ESTABLISHED** |
 | Flagged items carry `prior_dependent` at 4–5× the base rate | **ESTABLISHED** as measured; **confounding not excluded (O3)** |

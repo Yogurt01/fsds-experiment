@@ -22,7 +22,7 @@ Both earlier reports are left unchanged. Each row was checked against the primar
 | 10 | Concl. §9: "census" gives 0 / 500 on OBQA | 25-item sample of 123 zero-overlap items ([CD] §0, §4) | Stated as sample (§2.8) |
 | 11 | Concl. §7: $KDA_{cont}$ AUC 0.5494 / 0.3550 | Leak-free: 0.5507 / 0.4163 ([CCA] §3.4); OBQA Setting C closed as a stress test ([CCA] §11) | Both shown (§2.5) |
 | 12 | Concl. §6: unweighted AUC 0.580 / 0.569 only | IPW AUC 0.455 / 0.387 ([AR] §B2, §D3) | Added (§2.4) |
-| 13 | Concl. §9–10: "roughly 30% construction artifacts" | 17 / 57 is a 55-item-sample figure; corpus strict leak is 30 / 860 = 3.5% ([RL] §3) | Both, with scope stated (§2.8) |
+| 13 | Concl. §9–10: "roughly 30% construction artifacts" | 17 / 57 is a 55-item-sample figure from a stratum that concentrates failures; at corpus level 30 / 860 = 3.5% of passages leak, carrying 6.0–8.2% of pair-level `prior_dependent` labels ([RL] §3, §5.5) | Both, with scope stated (§2.8) |
 | 14 | Synth. §3: SciQ #587 `kda_adjusted_hard = 0.208` | Item value is 0.839; 0.208 is the `prior_dependent` group mean ([FA] §3, Table 6) | Case studies omitted; 0.208 used only as group mean |
 | 15 | Synth. §4.2: "up to 92.1% of those breaks are away from a correct consensus" | 92.1% is OBQA "breaks that are wrong"; away-from-correct is 96.2% SciQ / 85.1% OBQA ([PSR] §3.3) | Not used |
 | 16 | Synth. §5: `wrong_to_correct` 39 / 884, 51 / 500 = "4.6% / 17.4%" | 4.41% / 10.2%; 4.6% / 17.4% are the $KDA_{disc}$ denominators ([Q3] §4.3, §5) | Corrected (§2.1) |
