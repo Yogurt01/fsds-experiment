@@ -18,6 +18,21 @@ produced the published ones. Three exclusion sets are reported:
     any           every `flagged_any` item, including mentions far from the answering
                   clause. An upper bound on the correction.
 
+Two further blocks carry the correction into the figures other documents quote:
+
+    kda_estimators       the ensemble-level KDA_cont, hard and soft adjusted means (README
+                         §6.3), recomputed over the kept eligible items
+    ex6_tier1            ex6's Tier-1 AUCs (context- vs prior-dependent) with the flagged items
+                         excluded, via ex7's own `block_d_discount`
+    artifact_share       the share of all `prior_dependent` labels that sit on flagged items --
+                         the corpus-level counterpart of ex8's in-sample Q2 figure
+    flags_by_ex8_stratum where the flags fall in ex8's sampling strata, which explains why the
+                         Q2 sample (stratum A, taken whole) over-represents them
+
+The sample-exclusion estimator is not recomputed: its question filter is itself defined on
+the Setting-C labels being corrected, so excluding items from it is not a like-for-like
+sensitivity check.
+
 Read-only with respect to every committed run; writes one JSON report.
 """
 
@@ -36,6 +51,10 @@ from ex2_counterfactual.run_counterfactual_experiment import (  # noqa: E402
     ENSEMBLE_KEY,
     compute_model_metrics,
 )
+from ex7_counterfactual_construction.audit_construction_fidelity import (  # noqa: E402
+    block_d_discount,
+)
+from ex8_independent_labels.build_annotation_sheets import stratify  # noqa: E402
 
 # --- hand adjudication of the 30 strict flags -----------------------------------------
 # This is *my* single reading of the 30 flagged passages, recorded so the conservative
@@ -175,6 +194,62 @@ def _enrichment(
     return out
 
 
+def _kda_estimators(records: Sequence[Dict], drop: Sequence[int]) -> Dict:
+    """Ensemble-level KDA_cont / hard / soft means over the kept eligible items."""
+    dropped = set(drop)
+    kept = [r for r in records if r.get("counterfactual_valid") and r["id"] not in dropped]
+    mean = lambda key: sum(r[key] for r in kept) / len(kept)
+    cont, hard, soft = mean("kda_original"), mean("kda_adjusted_hard"), mean("kda_adjusted_soft")
+    return {
+        "n_eligible": len(kept),
+        "kda_cont": cont,
+        "kda_adjusted_hard": hard,
+        "kda_adjusted_soft": soft,
+        "retention_hard": hard / cont,
+        "retention_soft": soft / cont,
+    }
+
+
+def _ex6_tier1(scores: Dict, drop: Sequence[int]) -> Dict:
+    """ex6 Tier-1 AUCs with `drop` excluded, using ex7's own discount routine unchanged."""
+    dropped = set(drop)
+    flags = {item["id"]: {"leakage_created": item["id"] in dropped} for item in scores["items"]}
+    out = block_d_discount(scores, flags)
+    return {
+        "n_dropped": out["n_dropped"],
+        "tier1": out["tier1_excluding_leaking_items"],
+    }
+
+
+def _artifact_share(eligible: Sequence[Dict], flagged: Sequence[int]) -> Dict:
+    """Share of all prior_dependent labels, pair-level and ensemble-level, on flagged items."""
+    chosen = set(flagged)
+    pair = [
+        r["id"] for r in eligible for v in r["per_model"].values()
+        if v["counterfactual_class"] == "prior_dependent"
+    ]
+    ens = [r["id"] for r in eligible if r["ensemble"]["counterfactual_class"] == "prior_dependent"]
+    on_pair = sum(1 for i in pair if i in chosen)
+    on_ens = sum(1 for i in ens if i in chosen)
+    return {
+        "pair_level": {"on_flagged": on_pair, "total": len(pair), "share": on_pair / len(pair)},
+        "ensemble": {"on_flagged": on_ens, "total": len(ens), "share": on_ens / len(ens)},
+    }
+
+
+def _by_stratum(scores: Dict, flagged: Sequence[int]) -> Dict:
+    membership, strata = stratify(scores)
+    chosen = set(flagged)
+    return {
+        name: {
+            "n": len(ids),
+            "flagged": sum(1 for i in ids if i in chosen),
+            "rate": sum(1 for i in ids if i in chosen) / len(ids),
+        }
+        for name, ids in sorted(strata.items())
+    }
+
+
 def _delta(original: Dict, corrected: Dict) -> Dict:
     out = {}
     for key, value in original.items():
@@ -197,6 +272,10 @@ def main() -> None:
     parser.add_argument(
         "--rescan",
         default="results/ex7_counterfactual_construction/residual_leakage_rescan_sciq.json",
+    )
+    parser.add_argument(
+        "--ex6-scores",
+        default="results/ex6_psfd_score/psfd_scores_sciq_test_full.json",
     )
     parser.add_argument(
         "--out",
@@ -243,6 +322,21 @@ def main() -> None:
 
     computed = {name: _metrics_for(records, ids) for name, ids in exclusions.items()}
 
+    # Faithfulness: with nothing dropped, both new blocks must reproduce what is published.
+    kda = {name: _kda_estimators(records, ids) for name, ids in exclusions.items()}
+    published_kda = run["summary"]["adjusted_kda"]
+    for key in ("kda_adjusted_hard", "kda_adjusted_soft"):
+        assert abs(kda["none_published"][key] - published_kda[key]["mean"]) < 1e-12, key
+    assert abs(kda["none_published"]["kda_cont"] - published_kda["kda_original_eligible"]["mean"]) < 1e-12
+
+    ex6_scores = json.load(open(args.ex6_scores, encoding="utf-8"))
+    ex6 = {name: _ex6_tier1(ex6_scores, ids) for name, ids in exclusions.items()}
+    ex6_published = json.load(
+        open("results/ex6_psfd_score/psfd_evaluation.json", encoding="utf-8")
+    )["evaluations"]["sciq_test_full"]["tier1_setting_c_discrimination"]["ensemble_all"]
+    for signal in ("F", "D", "D_prime", "KDA_cont"):
+        assert abs(ex6["none_published"]["tier1"][signal]["auc"] - ex6_published[signal]["auc"]) < 1e-12, signal
+
     eligible_records = [r for r in records if r.get("counterfactual_valid")]
     unflagged = [r["id"] for r in eligible_records if r["id"] not in set(any_ids)]
 
@@ -263,6 +357,15 @@ def main() -> None:
             {"flagged_strict": sorted(strict), "adjudicated_confirmed": confirmed},
             unflagged,
         ),
+        "kda_estimators": kda,
+        "ex6_tier1": ex6,
+        "artifact_share": {
+            "strict": _artifact_share(eligible_records, strict),
+            "adjudicated_confirmed": _artifact_share(eligible_records, confirmed),
+            "note": "Lower bound: the rescan is lexical. Compare ex8's in-sample Q2 figure "
+            "(17/57 pair-level), which is drawn from stratum A only.",
+        },
+        "flags_by_ex8_stratum": _by_stratum(ex6_scores, strict),
         "deltas_vs_published": {
             name: {
                 target: _delta(baseline[target], computed[name][target])

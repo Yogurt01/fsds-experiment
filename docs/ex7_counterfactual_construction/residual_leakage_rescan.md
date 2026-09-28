@@ -201,6 +201,68 @@ So the ex8 Q2 finding generalises: **where the construction leaks, the Setting-C
 systematically wrong in the `prior_dependent` direction.** What it does *not* do is rewrite
 the corpus-level numbers, because the leak is rare.
 
+### 5.3 The adjusted estimators move by about one point too
+
+Ensemble-level means over the kept eligible items (`kda_estimators`). With nothing excluded, the
+script reproduces README §6.3's 0.4767 / 0.3357 / 0.2641 exactly (asserted).
+
+| | published (860) | −confirmed (844) | **−strict (830)** | −any (751) |
+|---|---:|---:|---:|---:|
+| `KDA_cont` | 0.4767 | 0.4762 | **0.4752** | 0.4703 |
+| hard (retention) | 0.3357 (70.4%) | 0.3392 (71.2%) | **0.3395 (71.4%)** | 0.3360 (71.4%) |
+| soft (retention) | 0.2641 (55.4%) | 0.2663 (55.9%) | **0.2667 (56.1%)** | 0.2636 (56.1%) |
+
+Retention rises, as it should: a leak item on which solvers stay on gold earns no hard credit, so
+dropping it removes a spurious penalty. The sample-exclusion estimator is not recomputed. Its
+question filter is defined on the very labels being corrected, so excluding items from it would not
+be a like-for-like check.
+
+### 5.4 ex6's Tier-1 AUCs — the leaks flattered the C-derived family slightly
+
+ex6 scores its candidates against the ensemble Setting-C class. The 30 strict flags include 14 of
+Tier 1's 115 negatives (`prior_dependent`) and 14 of its 669 positives. Recomputed with ex7's own
+`block_d_discount`, unchanged (`ex6_tier1`; the no-exclusion row reproduces ex6 exactly, asserted):
+
+| | published (669+ / 115−) | −strict (655+ / 101−) | Δ |
+|---|---:|---:|---:|
+| `F` | 0.8987 | 0.8929 | −0.006 |
+| `D` | 0.8241 | 0.8182 | −0.006 |
+| `D′` | 0.8574 | 0.8501 | −0.007 |
+| `KDA_cont` | 0.5494 | 0.5693 | **+0.020** |
+
+On a leak item the passage barely changed, so `F` is near zero; the item is also easy and
+extractive, so `KDA_cont` is high. Sitting in the `prior_dependent` class, such an item helps the
+first and hurts the second. Removing the leaks narrows the family-vs-family gap (`D` − `KDA_cont`)
+from 0.275 to 0.249 — a real but small correction to ex6's Claim 1, which survives.
+
+### 5.5 How much of `prior_dependent` is artifact — in the sample and in the corpus
+
+ex8 reported that about 30% of `prior_dependent` labels in its Q2 sample are construction artifacts
+(17/57 pair-level; 5 of 16 ensemble-level). That is correct for the sample, and it is not a corpus
+figure. Across all 860 items (`artifact_share`):
+
+| | pair-level | ensemble |
+|---|---:|---:|
+| ex8 Q2 sample (55 items, read by humans) | 17/57 = 29.8% | 5/16 = 31% |
+| corpus, strict flags | 54/662 = **8.2%** | 14/115 = **12.2%** |
+| corpus, adjudicated-confirmed only | 40/662 = **6.0%** | 10/115 = **8.7%** |
+
+The gap is a sampling effect, and ex8's stratum definitions predict it. Q2 was drawn from stratum A,
+taken whole — the items where `KDA_cont` and `F` disagree most. A failed substitution leaves the
+passage nearly unchanged, so `F` is near zero, while the item stays easy, so `KDA_cont` is high:
+that is stratum A's KDA-high / F-low half. The flags bear it out (`flags_by_ex8_stratum`):
+
+| ex8 stratum | n | strict flags | rate |
+|---|---:|---:|---:|
+| A (the Q2 sample) | 55 | 7 | **12.7%** |
+| B | 334 | 12 | 3.6% |
+| C | 471 | 11 | 2.3% |
+
+All 7 flags in A sit in its KDA-high / F-low half; they are the five human-confirmed failures plus
+items 146 and 774 (§4). **Quote ~30% only as the in-sample figure. The corpus-level artifact share
+is 6.0–8.2% of pair-level labels and 8.7–12.2% of ensemble labels**, and a lower bound, since the
+check is lexical.
+
 ## 6. What this does and does not settle
 
 - **Settled.** ex2's `residual_answer_mentions` check is not a meaningful leakage measure;
@@ -209,8 +271,11 @@ the corpus-level numbers, because the leak is rare.
   answering position, 25 of them invisible to both existing counters.
 - **Settled.** Those items carry `prior_dependent` at 4–5× the base rate, so the defect
   does manufacture prior-dependence labels, exactly as the five Q2 failures suggested.
-- **Settled.** Corpus-level SciQ prior-dependence figures move by about one point and no
-  published conclusion changes.
+- **Settled.** Corpus-level SciQ figures move by 1.5 pp or less — prior-dependence,
+  context-verified accuracy and hard/soft retention alike — and no published conclusion changes.
+  ex6's family-vs-family Tier-1 gap narrows from 0.275 to 0.249 (§5.3, §5.4).
+- **Settled.** 6–12% of corpus-level `prior_dependent` labels are construction artifacts. ex8's
+  ~30% is an in-sample figure from a stratum that concentrates them (§5.5).
 - **Not settled.** The 30 is a lower bound on a lexical check. Item 222's failure is
   semantic (`chemical state of solute` restated as `chemical identity of the solute`) and
   was caught only because enough stems happened to survive; a paraphrase with no shared

@@ -702,6 +702,178 @@
    }
   }
  },
+ "kda_estimators": {
+  "none_published": {
+   "n_eligible": 860,
+   "kda_cont": 0.4766818871818648,
+   "kda_adjusted_hard": 0.33572649233570956,
+   "kda_adjusted_soft": 0.2640509261652858,
+   "retention_hard": 0.70429882352048,
+   "retention_soft": 0.5539353041634335
+  },
+  "adjudicated_confirmed": {
+   "n_eligible": 844,
+   "kda_cont": 0.476170262745692,
+   "kda_adjusted_hard": 0.3391653175303544,
+   "kda_adjusted_soft": 0.26630456047370005,
+   "retention_hard": 0.7122774017315991,
+   "retention_soft": 0.5592633167349327
+  },
+  "strict": {
+   "n_eligible": 830,
+   "kda_cont": 0.4751807221961809,
+   "kda_adjusted_hard": 0.33949193530293265,
+   "kda_adjusted_soft": 0.26667808609794114,
+   "retention_hard": 0.7144480393351723,
+   "retention_soft": 0.5612140258245613
+  },
+  "any": {
+   "n_eligible": 751,
+   "kda_cont": 0.4702517671541634,
+   "kda_adjusted_hard": 0.33595345195716375,
+   "kda_adjusted_soft": 0.26361634101526593,
+   "retention_hard": 0.7144118861908021,
+   "retention_soft": 0.560585540402327
+  }
+ },
+ "ex6_tier1": {
+  "none_published": {
+   "n_dropped": 0,
+   "tier1": {
+    "F": {
+     "auc": 0.8987456944173653,
+     "n_positive": 669,
+     "n_negative": 115
+    },
+    "D": {
+     "auc": 0.8240982647689609,
+     "n_positive": 669,
+     "n_negative": 115
+    },
+    "D_prime": {
+     "auc": 0.8574121011243258,
+     "n_positive": 669,
+     "n_negative": 115
+    },
+    "KDA_cont": {
+     "auc": 0.5494118411646195
+    }
+   }
+  },
+  "adjudicated_confirmed": {
+   "n_dropped": 16,
+   "tier1": {
+    "F": {
+     "auc": 0.8940906483075157,
+     "n_positive": 664,
+     "n_negative": 105
+    },
+    "D": {
+     "auc": 0.8201807228915663,
+     "n_positive": 664,
+     "n_negative": 105
+    },
+    "D_prime": {
+     "auc": 0.8520367183017785,
+     "n_positive": 664,
+     "n_negative": 105
+    },
+    "KDA_cont": {
+     "auc": 0.5665949512335055
+    }
+   }
+  },
+  "strict": {
+   "n_dropped": 30,
+   "tier1": {
+    "F": {
+     "auc": 0.8929030307610913,
+     "n_positive": 655,
+     "n_negative": 101
+    },
+    "D": {
+     "auc": 0.8182147985790945,
+     "n_positive": 655,
+     "n_negative": 101
+    },
+    "D_prime": {
+     "auc": 0.8500793590809462,
+     "n_positive": 655,
+     "n_negative": 101
+    },
+    "KDA_cont": {
+     "auc": 0.5693296047161968
+    }
+   }
+  },
+  "any": {
+   "n_dropped": 109,
+   "tier1": {
+    "F": {
+     "auc": 0.9004992453268316,
+     "n_positive": 594,
+     "n_negative": 87
+    },
+    "D": {
+     "auc": 0.8214520685785054,
+     "n_positive": 594,
+     "n_negative": 87
+    },
+    "D_prime": {
+     "auc": 0.8587600139324277,
+     "n_positive": 594,
+     "n_negative": 87
+    },
+    "KDA_cont": {
+     "auc": 0.58839351368087
+    }
+   }
+  }
+ },
+ "artifact_share": {
+  "strict": {
+   "pair_level": {
+    "on_flagged": 54,
+    "total": 662,
+    "share": 0.08157099697885196
+   },
+   "ensemble": {
+    "on_flagged": 14,
+    "total": 115,
+    "share": 0.12173913043478261
+   }
+  },
+  "adjudicated_confirmed": {
+   "pair_level": {
+    "on_flagged": 40,
+    "total": 662,
+    "share": 0.06042296072507553
+   },
+   "ensemble": {
+    "on_flagged": 10,
+    "total": 115,
+    "share": 0.08695652173913043
+   }
+  },
+  "note": "Lower bound: the rescan is lexical. Compare ex8's in-sample Q2 figure (17/57 pair-level), which is drawn from stratum A only."
+ },
+ "flags_by_ex8_stratum": {
+  "A": {
+   "n": 55,
+   "flagged": 7,
+   "rate": 0.12727272727272726
+  },
+  "B": {
+   "n": 334,
+   "flagged": 12,
+   "rate": 0.03592814371257485
+  },
+  "C": {
+   "n": 471,
+   "flagged": 11,
+   "rate": 0.02335456475583864
+  }
+ },
  "deltas_vs_published": {
   "adjudicated_confirmed": {
    "google/t5-small-ssm-nq": {
