@@ -8,6 +8,11 @@ shortcuts?* (README §2.3.)
 **~1 week**, **SciQ only** (OpenBookQA stays closed per ex7 §11), **a new AI-free annotator is
 available**.
 
+**Update 2026-09-28.** E1 and E4 have run. E2 is staged and E3 is pre-registered; both wait on the
+E2 annotator. Outcomes are recorded in §5 (O5) and in the §8 ledger. The reports are in
+[`../ex9_rq2_backlog/`](../ex9_rq2_backlog/). The body of this document is otherwise left as
+planned.
+
 **Evidence base.** Four internal reports and their result files. Every figure below was re-derived
 from the underlying JSON before being quoted; none is taken from prose.
 
@@ -257,7 +262,7 @@ CONFIRMED / BORDERLINE / SPURIOUS split (16 / 9 / 5) is a single unverified read
 | **O2** | **The target is solver-dependent** — cross-solver κ on the Setting-C class is **0.046** | A metric of a *question* is being fitted to a label that is a property of the *solver* |
 | **O3** | **Enrichment is not causation.** Flagged items may simply be more extractive — the passage repeats the gold — and hence differ in prior profile for reasons unrelated to the leak | The 4–5× figure could be confounded; the ~30% artifact claim rests on it |
 | **O4** | **Whether RQ2 has a scalar answer at all is open.** Q1 and Q2 rank the candidates in opposite orders | A one-dimensional metric may be the wrong deliverable |
-| **O5** | **Any term monotone in zero-context accuracy inherits RQ1's saturation failure** | `(1−P)` is unusable at LLM scale as specified; `D′` drops the prior signal entirely |
+| **O5** | ~~**Any term monotone in zero-context accuracy inherits RQ1's saturation failure**~~ **RESOLVED by E4 (2026-09-28).** `(1−P)` as a *multiplicative gate* is rejected for LLM-scale solvers on structural grounds. `D`'s attenuation is exactly the `D′`-weighted mean of `(1−P)`. On Qwen3-4B, 756/860 items have `P` saturated at 1.0, and no function of `P` can rank inside that block. Whether prior answerability belongs on a *separate* axis is H2/E3, not O5 | ~~`(1−P)` is unusable at LLM scale as specified; `D′` drops the prior signal entirely~~ The `D` vs `D′` question is closed without further formula search ([`e4_saturation.md`](../ex9_rq2_backlog/e4_saturation.md)) |
 
 ---
 
@@ -364,17 +369,17 @@ not a trend. It should be reported as a mechanism, not a dose-response curve.
 | ~30% of `prior_dependent` labels in the Q2 sample are construction artifacts; 6–12% across the corpus | **ESTABLISHED** as an association; rater-free on all 5 items; the corpus share is a lexical lower bound; **causality is O3** |
 | `(1−P)` annihilates `D` at LLM scale (88.1% exact zeros, AUC 0.600 vs 0.997) | **ESTABLISHED** |
 | Expanded check flags 30/860 (3.5%); 25 invisible to both existing counters; 26 on `exact` | **ESTABLISHED** |
-| Flagged items carry `prior_dependent` at 4–5× the base rate | **ESTABLISHED** as measured; **confounding not excluded (O3)** |
+| Flagged items carry `prior_dependent` at 4–5× the base rate | **ESTABLISHED** as measured; **an association, not shown to be causal (H1 rejected, E1)**. Controls matched on target dose or on extractiveness (plus length and prior) sit at 13.6% `prior_dependent`, against 47.7% on the flagged items |
 | Corrected aggregate figures move ~1 pp; no conclusion changes | **ESTABLISHED** |
 | `D` leads on Q1 (AUC 0.697) | **OPEN** — rater-dependent, and structurally advantaged by construct overlap |
 | ex8 κ gate | **ESTABLISHED** — PASSED (block 0.870; full sample 0.680) |
 | The 3.5% is a lower bound; CONFIRMED/BORDERLINE/SPURIOUS is one unverified reading | **OPEN** |
 | Setting-C labels are solver properties, not question properties (κ = 0.046) | **OPEN** — largest standing RQ2/RQ3 risk |
-| Leak → `prior_dependent` is causal | **HYPOTHESIS (H1)** → E1 |
-| Dependency is two-dimensional | **HYPOTHESIS (H2)** → E3 |
-| The gate's failure is structural | **HYPOTHESIS (H3)** → E4 |
-| A semantic residual check raises the 3.5% | **HYPOTHESIS (H4)** → not funded this week |
-| E1–E4 | **PROPOSED** — none run |
+| Leak → `prior_dependent` is causal | **REJECTED (H1, near miss), E1 2026-09-28.** Repair changed **20/42** pair-level `prior_dependent` labels: 0.476 [0.33, 0.62], against the pre-registered 0.50. Both control sets moved 0 pp. The effect is partial and solver-dependent: mpnet 9/11 changed, closed-book t5 3/13 ([`e1_repair_rerun.md`](../ex9_rq2_backlog/e1_repair_rerun.md)) |
+| Dependency is two-dimensional | **HYPOTHESIS (H2)** → E3, pre-registered; blocked on E2 labels |
+| The gate's failure is structural | **ESTABLISHED (H3), E4 2026-09-28.** `Σ D / Σ D′` equals the `D′`-weighted mean of `(1−P)` exactly on all five solvers. On Qwen3-4B, 87.9% of items have `P = 1.0`, so every `(1−P)^γ` gives Tier-1 AUC 0.600. The pre-registered rule passed. The five-solver tracking correlation (ρ 0.872) is supportive but ε-sensitive |
+| A semantic residual check raises the 3.5% | **HYPOTHESIS (H4)** → not funded this week; E2 reports the reads-gold rate on unflagged items as a first estimate |
+| E1–E4 | **E1, E4 done** (2026-09-28). **E2 staged**: sheets issued and hash-locked, waiting on the annotator. **E3 pre-registered**: runs only if E2's gate passes |
 
 ---
 
