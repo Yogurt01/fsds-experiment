@@ -1,0 +1,24 @@
+{
+ "what": "SHA-256 of the E1 pre-registration, the arms file and both E1 scripts, fixed after the synthetic self-test and before any E1 passage was scored. run_e1_rescore.py verifies `files` and refuses to run on any mismatch.",
+ "fixed": "2026-09-28",
+ "recorded_at_utc": "2026-09-28T14:14:34+00:00",
+ "files": {
+  "docs/ex9_rq2_backlog/e1_preregistration.md": "df9d942876b4288a4ea77ac2cd82671eddc6e52d28c97970769b4f1c4ec407f7",
+  "code/ex9_rq2_backlog/repair_residuals.py": "01201551182ae9ca63a93d05e0e9cd468eb808f0f8f6cba467074e20f83a0704",
+  "code/ex9_rq2_backlog/run_e1_rescore.py": "784de6b913075849f4b548da11be2ea212e25479de03e9a16e0261a774ab8d59",
+  "results/ex9_rq2_backlog/e1_arms.json": "5150087361540fc78a87828b90ed0193810863de66e53d9301de8f51338b3ad6"
+ },
+ "inputs_committed": {
+  "results/ex2_counterfactual/results_counterfactual_sciq_test_full.json": "dd5e39389cde9f29d289a111b522299bebfba47be5c85604acae969645a39ed5",
+  "results/ex7_counterfactual_construction/residual_leakage_rescan_sciq.json": "8eff9bd019a59aa299c28f5a3663718fe5f6b8ce9d2a5ebc8f328e23ff679ef9",
+  "results/ex6_psfd_score/psfd_scores_sciq_test_full.json": "789d2c4a4dee39ad58082cb1b86e70e351d53268cfb0de49456fee7a4def60b9",
+  "code/ex2_counterfactual/run_counterfactual_experiment.py": "7a12c9537a7b3a2a123724332470b0aef4d0791bb759b995f7fe3f8358ea8aa3",
+  "code/ex7_counterfactual_construction/rescan_residual_leakage.py": "1ff3ad07dc3a4bd507da2e3b7f2f1360fa48578d4c01624543814e84071a9fac"
+ },
+ "verification": {
+  "self_test": "run_e1_rescore.py --self-test: 6/6 decision branches (supported x3 mechanisms, rejected x2, R=0.50 boundary) plus transition-table and cluster-bootstrap sanity",
+  "arms_postconditions": "22/22 R and N passages rescan flagged_strict == False; repair and neutral byte-identical no-ops on all 44 control entries; N target mentions <= C on every item",
+  "matching_balance": "control_dose SMD length -0.003, n_substitutions 0.000, mean P +0.064; control_extract SMD length +0.022, gold forms +0.096, mean P -0.099"
+ },
+ "e1_scores_present_at_lock_time": false
+}

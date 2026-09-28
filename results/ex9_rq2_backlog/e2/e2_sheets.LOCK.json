@@ -1,0 +1,7 @@
+{
+ "what": "SHA-256 of the E2 sheets and manifest as issued. Re-verified before scoring.",
+ "built": "2026-09-28",
+ "e2_q2_sheet.csv": "e9108c0326f2e49c432e61800015100528ff30f86115a6fab384a13e7ddeef01",
+ "e2_q1_sheet.csv": "a3155a16f974f3176342f441ec99dbf6a01a5e489e988fb385974fc47747d55d",
+ "e2_manifest.json": "ed76bf26eed7aedb6d5a86faf4d737366ac401764d3be511660e80307e3da007"
+}

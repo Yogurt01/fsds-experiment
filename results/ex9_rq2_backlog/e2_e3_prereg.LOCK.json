@@ -1,0 +1,19 @@
+{
+ "what": "SHA-256 of the E2 and E3 pre-registrations, the annotator guide, the sheet builder, both analysis scripts and the sheet LOCK, fixed after synthetic self-tests and before any E2 label existed.",
+ "fixed": "2026-09-28",
+ "recorded_at_utc": "2026-09-28T14:23:00+00:00",
+ "files": {
+  "docs/ex9_rq2_backlog/e2_preregistration.md": "1a577e164a3fcf5810a361e11489412e3a87162b49958a72373790593d79d557",
+  "docs/ex9_rq2_backlog/e3_preregistration.md": "1bc11e861e5cf6ec6a8dd102cf6c401f3d35609ec66d1479e9ab8905e29435d7",
+  "docs/ex9_rq2_backlog/E2_ANNOTATOR_GUIDE.md": "1979d710bdeef7ac14adf9aaf942ec85a7fa595978cf9b85ad26335acb9fce78",
+  "code/ex9_rq2_backlog/build_e2_sheets.py": "ae97269108e0f6d077e5772598db81a653501139c8fd9bcde93bfc023a396ec3",
+  "code/ex9_rq2_backlog/e2_analysis.py": "4ff9d88860c6069c2b97bd1c669aabb423c9193eb4d824e834b893d59bab1b8e",
+  "code/ex9_rq2_backlog/e3_two_axis.py": "5f2007b3c348a01cd681a4957bc57a4883e7abbacb65815bcefb63e45de7d0aa",
+  "results/ex9_rq2_backlog/e2/e2_sheets.LOCK.json": "6bd8ecf3d2e957e60f9c05af2da462ff3149a5223f22d560c1d0dc5fe09e9c13"
+ },
+ "verification": {
+  "e2_self_test": "gate PASSED/FAILED/FAILED on synthetic sheets (26 neg + agreement; 5 neg; overlap disagreement); IPW recovers strict share exactly",
+  "e3_self_test": "SUPPORTED / REJECTED / NOT_EVALUABLE branches on synthetic joint labels; IPW AUC == unweighted AUC under unit weights"
+ },
+ "e2_labels_present_at_lock_time": false
+}
