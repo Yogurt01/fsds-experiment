@@ -1,0 +1,84 @@
+2026-09-28 21:14:49 | INFO     | e1_rescore | E1 re-score: 3 items, 9 scored passages, 4 solvers, device cuda
+2026-09-28 21:14:49 | INFO     | counterfactual_experiment | ==============================================================================
+2026-09-28 21:14:49 | INFO     | counterfactual_experiment | Sequential pass 1/4: google/t5-small-ssm-nq
+2026-09-28 21:14:49 | INFO     | kda_tiny | Loading simulated student 'google/t5-small-ssm-nq' on device 'cuda'
+2026-09-28 21:14:50 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-09-28 21:14:53 | INFO     | kda_tiny | Loaded 'google/t5-small-ssm-nq' in 4.14s | 77.0M parameters (~308MB fp32) | seq2seq scoring
+2026-09-28 21:14:54 | INFO     | counterfactual_experiment | [#-----------------------]   2.8%  model 1/4 (t5-small-ssm-nq)  1/9 samples  elapsed=5.1s  ETA=177.2s
+2026-09-28 21:14:54 | INFO     | counterfactual_experiment | [#-----------------------]   5.6%  model 1/4 (t5-small-ssm-nq)  2/9 samples  elapsed=5.2s  ETA=88.7s
+2026-09-28 21:14:55 | INFO     | counterfactual_experiment | [##----------------------]   8.3%  model 1/4 (t5-small-ssm-nq)  3/9 samples  elapsed=5.3s  ETA=58.6s
+2026-09-28 21:14:55 | INFO     | counterfactual_experiment | [###---------------------]  11.1%  model 1/4 (t5-small-ssm-nq)  4/9 samples  elapsed=5.6s  ETA=44.5s
+2026-09-28 21:14:55 | INFO     | counterfactual_experiment | [###---------------------]  13.9%  model 1/4 (t5-small-ssm-nq)  5/9 samples  elapsed=5.8s  ETA=36.0s
+2026-09-28 21:14:55 | INFO     | counterfactual_experiment | [####--------------------]  16.7%  model 1/4 (t5-small-ssm-nq)  6/9 samples  elapsed=6.0s  ETA=30.1s
+2026-09-28 21:14:55 | INFO     | counterfactual_experiment | [#####-------------------]  19.4%  model 1/4 (t5-small-ssm-nq)  7/9 samples  elapsed=6.2s  ETA=25.6s
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | [#####-------------------]  22.2%  model 1/4 (t5-small-ssm-nq)  8/9 samples  elapsed=6.4s  ETA=22.5s
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | [######------------------]  25.0%  model 1/4 (t5-small-ssm-nq)  9/9 samples  elapsed=6.6s  ETA=19.8s
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | Pass 1/4 done: 9 samples x 3 settings in 2.44s (0.2712s per sample)
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | Unloaded 'google/t5-small-ssm-nq' and cleared the CUDA cache
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | ==============================================================================
+2026-09-28 21:14:56 | INFO     | counterfactual_experiment | Sequential pass 2/4: Riiid/kda-albert-xlarge-v2-race
+2026-09-28 21:14:56 | INFO     | kda_tiny | Loading simulated student 'Riiid/kda-albert-xlarge-v2-race' on device 'cuda'
+2026-09-28 21:14:59 | INFO     | kda_tiny | Loaded 'Riiid/kda-albert-xlarge-v2-race' in 2.71s | 58.7M parameters (~235MB fp32) | token_type_ids=True
+2026-09-28 21:15:01 | INFO     | counterfactual_experiment | [#######-----------------]  27.8%  model 2/4 (kda-albert-xlarge-v2-race)  1/9 samples  elapsed=11.8s  ETA=30.7s
+2026-09-28 21:15:03 | INFO     | counterfactual_experiment | [#######-----------------]  30.6%  model 2/4 (kda-albert-xlarge-v2-race)  2/9 samples  elapsed=13.9s  ETA=31.6s
+2026-09-28 21:15:05 | INFO     | counterfactual_experiment | [########----------------]  33.3%  model 2/4 (kda-albert-xlarge-v2-race)  3/9 samples  elapsed=16.0s  ETA=32.0s
+2026-09-28 21:15:05 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 501 -> 429 tokens
+2026-09-28 21:15:05 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 501 -> 429 tokens
+2026-09-28 21:15:11 | INFO     | counterfactual_experiment | [#########---------------]  36.1%  model 2/4 (kda-albert-xlarge-v2-race)  4/9 samples  elapsed=21.6s  ETA=38.2s
+2026-09-28 21:15:11 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 501 -> 429 tokens
+2026-09-28 21:15:11 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 501 -> 429 tokens
+2026-09-28 21:15:16 | INFO     | counterfactual_experiment | [#########---------------]  38.9%  model 2/4 (kda-albert-xlarge-v2-race)  5/9 samples  elapsed=27.2s  ETA=42.7s
+2026-09-28 21:15:16 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 501 -> 429 tokens
+2026-09-28 21:15:16 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-albert-xlarge-v2-race': 500 -> 429 tokens
+2026-09-28 21:15:22 | INFO     | counterfactual_experiment | [##########--------------]  41.7%  model 2/4 (kda-albert-xlarge-v2-race)  6/9 samples  elapsed=32.8s  ETA=45.9s
+2026-09-28 21:15:37 | INFO     | counterfactual_experiment | [###########-------------]  44.4%  model 2/4 (kda-albert-xlarge-v2-race)  7/9 samples  elapsed=48.1s  ETA=60.2s
+2026-09-28 21:15:54 | INFO     | counterfactual_experiment | [###########-------------]  47.2%  model 2/4 (kda-albert-xlarge-v2-race)  8/9 samples  elapsed=65.0s  ETA=72.6s
+2026-09-28 21:16:11 | INFO     | counterfactual_experiment | [############------------]  50.0%  model 2/4 (kda-albert-xlarge-v2-race)  9/9 samples  elapsed=81.8s  ETA=81.8s
+2026-09-28 21:16:11 | INFO     | counterfactual_experiment | Pass 2/4 done: 9 samples x 3 settings in 72.14s (8.0154s per sample)
+2026-09-28 21:16:11 | INFO     | counterfactual_experiment | Unloaded 'Riiid/kda-albert-xlarge-v2-race' and cleared the CUDA cache
+2026-09-28 21:16:11 | INFO     | counterfactual_experiment | ==============================================================================
+2026-09-28 21:16:11 | INFO     | counterfactual_experiment | Sequential pass 3/4: Riiid/kda-mpnet-base-race
+2026-09-28 21:16:11 | INFO     | kda_tiny | Loading simulated student 'Riiid/kda-mpnet-base-race' on device 'cuda'
+2026-09-28 21:16:15 | INFO     | kda_tiny | Loaded 'Riiid/kda-mpnet-base-race' in 3.35s | 109.5M parameters (~438MB fp32) | token_type_ids=False
+2026-09-28 21:16:15 | INFO     | counterfactual_experiment | [#############-----------]  52.8%  model 3/4 (kda-mpnet-base-race)  1/9 samples  elapsed=86.1s  ETA=77.0s
+2026-09-28 21:16:16 | INFO     | counterfactual_experiment | [#############-----------]  55.6%  model 3/4 (kda-mpnet-base-race)  2/9 samples  elapsed=86.6s  ETA=69.3s
+2026-09-28 21:16:16 | INFO     | counterfactual_experiment | [##############----------]  58.3%  model 3/4 (kda-mpnet-base-race)  3/9 samples  elapsed=87.0s  ETA=62.2s
+2026-09-28 21:16:16 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 507 -> 429 tokens
+2026-09-28 21:16:16 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 507 -> 429 tokens
+2026-09-28 21:16:18 | INFO     | counterfactual_experiment | [###############---------]  61.1%  model 3/4 (kda-mpnet-base-race)  4/9 samples  elapsed=88.9s  ETA=56.6s
+2026-09-28 21:16:18 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 507 -> 429 tokens
+2026-09-28 21:16:18 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 507 -> 429 tokens
+2026-09-28 21:16:20 | INFO     | counterfactual_experiment | [###############---------]  63.9%  model 3/4 (kda-mpnet-base-race)  5/9 samples  elapsed=90.8s  ETA=51.3s
+2026-09-28 21:16:20 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 507 -> 429 tokens
+2026-09-28 21:16:20 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-mpnet-base-race': 506 -> 429 tokens
+2026-09-28 21:16:22 | INFO     | counterfactual_experiment | [################--------]  66.7%  model 3/4 (kda-mpnet-base-race)  6/9 samples  elapsed=92.7s  ETA=46.3s
+2026-09-28 21:16:23 | INFO     | counterfactual_experiment | [#################-------]  69.4%  model 3/4 (kda-mpnet-base-race)  7/9 samples  elapsed=93.8s  ETA=41.3s
+2026-09-28 21:16:24 | INFO     | counterfactual_experiment | [#################-------]  72.2%  model 3/4 (kda-mpnet-base-race)  8/9 samples  elapsed=94.9s  ETA=36.5s
+2026-09-28 21:16:25 | INFO     | counterfactual_experiment | [##################------]  75.0%  model 3/4 (kda-mpnet-base-race)  9/9 samples  elapsed=96.0s  ETA=32.0s
+2026-09-28 21:16:25 | INFO     | counterfactual_experiment | Pass 3/4 done: 9 samples x 3 settings in 10.46s (1.1621s per sample)
+2026-09-28 21:16:26 | INFO     | counterfactual_experiment | Unloaded 'Riiid/kda-mpnet-base-race' and cleared the CUDA cache
+2026-09-28 21:16:26 | INFO     | counterfactual_experiment | ==============================================================================
+2026-09-28 21:16:26 | INFO     | counterfactual_experiment | Sequential pass 4/4: Riiid/kda-scibert-uncased-race
+2026-09-28 21:16:26 | INFO     | kda_tiny | Loading simulated student 'Riiid/kda-scibert-uncased-race' on device 'cuda'
+2026-09-28 21:16:29 | INFO     | kda_tiny | Loaded 'Riiid/kda-scibert-uncased-race' in 3.29s | 109.9M parameters (~440MB fp32) | token_type_ids=True
+2026-09-28 21:16:30 | INFO     | counterfactual_experiment | [###################-----]  77.8%  model 4/4 (kda-scibert-uncased-race)  1/9 samples  elapsed=100.2s  ETA=28.6s
+2026-09-28 21:16:30 | INFO     | counterfactual_experiment | [###################-----]  80.6%  model 4/4 (kda-scibert-uncased-race)  2/9 samples  elapsed=100.6s  ETA=24.3s
+2026-09-28 21:16:30 | INFO     | counterfactual_experiment | [####################----]  83.3%  model 4/4 (kda-scibert-uncased-race)  3/9 samples  elapsed=101.0s  ETA=20.2s
+2026-09-28 21:16:30 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 450 -> 430 tokens
+2026-09-28 21:16:30 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 450 -> 430 tokens
+2026-09-28 21:16:31 | INFO     | counterfactual_experiment | [#####################---]  86.1%  model 4/4 (kda-scibert-uncased-race)  4/9 samples  elapsed=101.7s  ETA=16.4s
+2026-09-28 21:16:31 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 450 -> 430 tokens
+2026-09-28 21:16:31 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 450 -> 430 tokens
+2026-09-28 21:16:31 | INFO     | counterfactual_experiment | [#####################---]  88.9%  model 4/4 (kda-scibert-uncased-race)  5/9 samples  elapsed=102.0s  ETA=12.8s
+2026-09-28 21:16:31 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 450 -> 430 tokens
+2026-09-28 21:16:31 | DEBUG    | kda_tiny | Truncating passage for 'Riiid/kda-scibert-uncased-race': 449 -> 430 tokens
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | [######################--]  91.7%  model 4/4 (kda-scibert-uncased-race)  6/9 samples  elapsed=102.3s  ETA=9.3s
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | [#######################-]  94.4%  model 4/4 (kda-scibert-uncased-race)  7/9 samples  elapsed=102.5s  ETA=6.0s
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | [#######################-]  97.2%  model 4/4 (kda-scibert-uncased-race)  8/9 samples  elapsed=102.7s  ETA=2.9s
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | [########################] 100.0%  model 4/4 (kda-scibert-uncased-race)  9/9 samples  elapsed=102.8s  ETA=0.0s
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | Pass 4/4 done: 9 samples x 3 settings in 2.96s (0.3292s per sample)
+2026-09-28 21:16:32 | INFO     | counterfactual_experiment | Unloaded 'Riiid/kda-scibert-uncased-race' and cleared the CUDA cache
+2026-09-28 21:16:32 | INFO     | e1_rescore | reproduction: {"max_abs_diff": {"A": 0.0, "B": 0.0, "C": 0.0}, "class_disagreements_C": 0, "n_pairs_C": 12, "within_tolerance": true}
+2026-09-28 21:16:32 | INFO     | e1_rescore | R_change 0.75  N_change 0.25  controls {}
+2026-09-28 21:16:32 | INFO     | e1_rescore | VERDICT H1 SUPPORTED  mechanism mixed  []
+2026-09-28 21:16:32 | INFO     | e1_rescore | wrote /home/nghben/Downloads/research/fsds/experiment/results/ex9_rq2_backlog/e1_rescore.smoke.json

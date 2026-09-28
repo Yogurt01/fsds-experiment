@@ -1,0 +1,607 @@
+{
+ "what": "E4 saturation decomposition of D's (1 - P) gate (rq2_research_synthesis s7).",
+ "sources": [
+  {
+   "path": "results/ex6_psfd_score/psfd_scores_sciq_test_full.json",
+   "tag": "sciq_test_full",
+   "n_eligible": 860
+  },
+  {
+   "path": "results/ex6_psfd_score/psfd_scores_qwen3_4b_sciq.json",
+   "tag": "qwen3_4b_sciq",
+   "n_eligible": 860
+  }
+ ],
+ "constants": {
+  "EPSILON": 0.01,
+  "EPSILON_SENSITIVITY": [
+   0.001,
+   0.05
+  ],
+  "IDENTITY_TOL": 1e-09,
+  "SATURATED_SHARE_MIN": 0.9,
+  "TRACKING_RHO_MIN": 0.8,
+  "GAMMAS": [
+   1.0,
+   0.5,
+   0.25,
+   0.1
+  ]
+ },
+ "per_solver": [
+  {
+   "solver": "Riiid/kda-albert-xlarge-v2-race",
+   "n_eligible": 860,
+   "setting_A_accuracy": 0.26395348837209304,
+   "mean_P": 0.2507704575914283,
+   "mean_one_minus_P": 0.7492295424085716,
+   "mean_D": 0.010871674267143396,
+   "mean_D_prime": 0.014377672624404068,
+   "frac_one_minus_P_lt": {
+    "0.01": 0.0,
+    "0.001": 0.0,
+    "0.05": 0.0
+   },
+   "exact_zeros": {
+    "n_D_zero": 145,
+    "frac_D_zero": 0.1686046511627907,
+    "n_D_prime_zero": 145,
+    "frac_D_prime_zero": 0.1686046511627907,
+    "partition": {
+     "f_side": 145,
+     "gate_only": 0,
+     "both": 0,
+     "underflow": 0
+    },
+    "gate_attributable_share": 0.0
+   },
+   "effective_zeros": {
+    "epsilon": 0.01,
+    "gate_suppressed": 0,
+    "f_side_zero": 145,
+    "effective_zero": 145,
+    "frac_effective_zero": 0.1686046511627907,
+    "gate_attributable_share": 0.0
+   },
+   "effective_zeros_sensitivity": [
+    {
+     "epsilon": 0.001,
+     "gate_suppressed": 0,
+     "f_side_zero": 145,
+     "effective_zero": 145,
+     "frac_effective_zero": 0.1686046511627907,
+     "gate_attributable_share": 0.0
+    },
+    {
+     "epsilon": 0.05,
+     "gate_suppressed": 0,
+     "f_side_zero": 145,
+     "effective_zero": 145,
+     "frac_effective_zero": 0.1686046511627907,
+     "gate_attributable_share": 0.0
+    }
+   ],
+   "mass_identity": {
+    "sum_D_over_sum_D_prime": 0.7561497991469263,
+    "D_prime_weighted_mean_one_minus_P": 0.7561497991469263,
+    "abs_difference": 0.0,
+    "max_item_residual_D_minus_gate_times_D_prime": 1.1102230246251565e-16,
+    "holds": true,
+    "gate_removed_mass_share": 0.24385020085307374
+   },
+   "tie_block": {
+    "n_P_exactly_1": 0,
+    "frac_P_exactly_1": 0.0,
+    "n_distinct_P": 859,
+    "n_both_correct": 157,
+    "n_both_correct_P_exactly_1": 0,
+    "frac_both_correct_P_exactly_1": 0.0,
+    "note": "Any gate g(P) is constant on this block, so it cannot rank items in it."
+   },
+   "tier1_auc_circular": {
+    "all_eligible": {
+     "D": {
+      "auc": 0.7694950012817227,
+      "n_positive": 470,
+      "n_negative": 166
+     },
+     "D_prime": {
+      "auc": 0.7669443732376314,
+      "n_positive": 470,
+      "n_negative": 166
+     },
+     "one_minus_P": {
+      "auc": 0.5320687003332479,
+      "n_positive": 470,
+      "n_negative": 166
+     }
+    },
+    "within_both_correct": {
+     "D": {
+      "auc": 0.7370262390670554,
+      "n_positive": 98,
+      "n_negative": 35
+     },
+     "D_prime": {
+      "auc": 0.7294460641399417,
+      "n_positive": 98,
+      "n_negative": 35
+     },
+     "one_minus_P": {
+      "auc": 0.5107871720116618,
+      "n_positive": 98,
+      "n_negative": 35
+     }
+    },
+    "gamma_family_all_eligible": {
+     "1.0": 0.7694950012817227,
+     "0.5": 0.7684183542681364,
+     "0.25": 0.7677518584978211,
+     "0.1": 0.7673545244809024
+    }
+   }
+  },
+  {
+   "solver": "Riiid/kda-scibert-uncased-race",
+   "n_eligible": 860,
+   "setting_A_accuracy": 0.3616279069767442,
+   "mean_P": 0.2816259784017538,
+   "mean_one_minus_P": 0.7183740215982463,
+   "mean_D": 0.07843474255174275,
+   "mean_D_prime": 0.1122584532352085,
+   "frac_one_minus_P_lt": {
+    "0.01": 0.0,
+    "0.001": 0.0,
+    "0.05": 0.0
+   },
+   "exact_zeros": {
+    "n_D_zero": 96,
+    "frac_D_zero": 0.11162790697674418,
+    "n_D_prime_zero": 96,
+    "frac_D_prime_zero": 0.11162790697674418,
+    "partition": {
+     "f_side": 96,
+     "gate_only": 0,
+     "both": 0,
+     "underflow": 0
+    },
+    "gate_attributable_share": 0.0
+   },
+   "effective_zeros": {
+    "epsilon": 0.01,
+    "gate_suppressed": 0,
+    "f_side_zero": 96,
+    "effective_zero": 96,
+    "frac_effective_zero": 0.11162790697674418,
+    "gate_attributable_share": 0.0
+   },
+   "effective_zeros_sensitivity": [
+    {
+     "epsilon": 0.001,
+     "gate_suppressed": 0,
+     "f_side_zero": 96,
+     "effective_zero": 96,
+     "frac_effective_zero": 0.11162790697674418,
+     "gate_attributable_share": 0.0
+    },
+    {
+     "epsilon": 0.05,
+     "gate_suppressed": 0,
+     "f_side_zero": 96,
+     "effective_zero": 96,
+     "frac_effective_zero": 0.11162790697674418,
+     "gate_attributable_share": 0.0
+    }
+   ],
+   "mass_identity": {
+    "sum_D_over_sum_D_prime": 0.6986978734456911,
+    "D_prime_weighted_mean_one_minus_P": 0.6986978734456911,
+    "abs_difference": 0.0,
+    "max_item_residual_D_minus_gate_times_D_prime": 0.0,
+    "holds": true,
+    "gate_removed_mass_share": 0.3013021265543089
+   },
+   "tie_block": {
+    "n_P_exactly_1": 0,
+    "frac_P_exactly_1": 0.0,
+    "n_distinct_P": 860,
+    "n_both_correct": 255,
+    "n_both_correct_P_exactly_1": 0,
+    "frac_both_correct_P_exactly_1": 0.0,
+    "note": "Any gate g(P) is constant on this block, so it cannot rank items in it."
+   },
+   "tier1_auc_circular": {
+    "all_eligible": {
+     "D": {
+      "auc": 0.7831054713077185,
+      "n_positive": 534,
+      "n_negative": 143
+     },
+     "D_prime": {
+      "auc": 0.7648634137398183,
+      "n_positive": 534,
+      "n_negative": 143
+     },
+     "one_minus_P": {
+      "auc": 0.7169141719703518,
+      "n_positive": 534,
+      "n_negative": 143
+     }
+    },
+    "within_both_correct": {
+     "D": {
+      "auc": 0.8149776396573941,
+      "n_positive": 167,
+      "n_negative": 79
+     },
+     "D_prime": {
+      "auc": 0.805730311528841,
+      "n_positive": 167,
+      "n_negative": 79
+     },
+     "one_minus_P": {
+      "auc": 0.611005836428409,
+      "n_positive": 167,
+      "n_negative": 79
+     }
+    },
+    "gamma_family_all_eligible": {
+     "1.0": 0.7831054713077185,
+     "0.5": 0.7740302768392656,
+     "0.25": 0.7697087556638118,
+     "0.1": 0.7667098818784212
+    }
+   }
+  },
+  {
+   "solver": "google/t5-small-ssm-nq",
+   "n_eligible": 860,
+   "setting_A_accuracy": 0.4,
+   "mean_P": 0.38429879032117786,
+   "mean_one_minus_P": 0.6157012096788221,
+   "mean_D": 0.1341886052202965,
+   "mean_D_prime": 0.2298803656310748,
+   "frac_one_minus_P_lt": {
+    "0.01": 0.11162790697674418,
+    "0.001": 0.03837209302325582,
+    "0.05": 0.17674418604651163
+   },
+   "exact_zeros": {
+    "n_D_zero": 58,
+    "frac_D_zero": 0.06744186046511629,
+    "n_D_prime_zero": 57,
+    "frac_D_prime_zero": 0.06627906976744186,
+    "partition": {
+     "f_side": 57,
+     "gate_only": 1,
+     "both": 0,
+     "underflow": 0
+    },
+    "gate_attributable_share": 0.017241379310344827
+   },
+   "effective_zeros": {
+    "epsilon": 0.01,
+    "gate_suppressed": 91,
+    "f_side_zero": 57,
+    "effective_zero": 148,
+    "frac_effective_zero": 0.17209302325581396,
+    "gate_attributable_share": 0.6148648648648649
+   },
+   "effective_zeros_sensitivity": [
+    {
+     "epsilon": 0.001,
+     "gate_suppressed": 30,
+     "f_side_zero": 57,
+     "effective_zero": 87,
+     "frac_effective_zero": 0.10116279069767442,
+     "gate_attributable_share": 0.3448275862068966
+    },
+    {
+     "epsilon": 0.05,
+     "gate_suppressed": 143,
+     "f_side_zero": 57,
+     "effective_zero": 200,
+     "frac_effective_zero": 0.23255813953488372,
+     "gate_attributable_share": 0.715
+    }
+   ],
+   "mass_identity": {
+    "sum_D_over_sum_D_prime": 0.5837323463964298,
+    "D_prime_weighted_mean_one_minus_P": 0.5837323463964298,
+    "abs_difference": 0.0,
+    "max_item_residual_D_minus_gate_times_D_prime": 1.1102230246251565e-16,
+    "holds": true,
+    "gate_removed_mass_share": 0.4162676536035702
+   },
+   "tie_block": {
+    "n_P_exactly_1": 1,
+    "frac_P_exactly_1": 0.0011627906976744186,
+    "n_distinct_P": 860,
+    "n_both_correct": 302,
+    "n_both_correct_P_exactly_1": 1,
+    "frac_both_correct_P_exactly_1": 0.0033112582781456954,
+    "note": "Any gate g(P) is constant on this block, so it cannot rank items in it."
+   },
+   "tier1_auc_circular": {
+    "all_eligible": {
+     "D": {
+      "auc": 0.7709981829904461,
+      "n_positive": 363,
+      "n_negative": 282
+     },
+     "D_prime": {
+      "auc": 0.7279125881640388,
+      "n_positive": 363,
+      "n_negative": 282
+     },
+     "one_minus_P": {
+      "auc": 0.7932028212492429,
+      "n_positive": 363,
+      "n_negative": 282
+     }
+    },
+    "within_both_correct": {
+     "D": {
+      "auc": 0.8919238567244875,
+      "n_positive": 92,
+      "n_negative": 193
+     },
+     "D_prime": {
+      "auc": 0.989243072764136,
+      "n_positive": 92,
+      "n_negative": 193
+     },
+     "one_minus_P": {
+      "auc": 0.6669294886235638,
+      "n_positive": 92,
+      "n_negative": 193
+     }
+    },
+    "gamma_family_all_eligible": {
+     "1.0": 0.7709981829904461,
+     "0.5": 0.7621573569349198,
+     "0.25": 0.7524959459195436,
+     "0.1": 0.7410761385616318
+    }
+   }
+  },
+  {
+   "solver": "Riiid/kda-mpnet-base-race",
+   "n_eligible": 860,
+   "setting_A_accuracy": 0.5151162790697674,
+   "mean_P": 0.40970726203996427,
+   "mean_one_minus_P": 0.5902927379600357,
+   "mean_D": 0.37461643892207863,
+   "mean_D_prime": 0.6569678231992502,
+   "frac_one_minus_P_lt": {
+    "0.01": 0.0011627906976744186,
+    "0.001": 0.0,
+    "0.05": 0.015116279069767442
+   },
+   "exact_zeros": {
+    "n_D_zero": 53,
+    "frac_D_zero": 0.06162790697674419,
+    "n_D_prime_zero": 53,
+    "frac_D_prime_zero": 0.06162790697674419,
+    "partition": {
+     "f_side": 53,
+     "gate_only": 0,
+     "both": 0,
+     "underflow": 0
+    },
+    "gate_attributable_share": 0.0
+   },
+   "effective_zeros": {
+    "epsilon": 0.01,
+    "gate_suppressed": 1,
+    "f_side_zero": 53,
+    "effective_zero": 54,
+    "frac_effective_zero": 0.06279069767441861,
+    "gate_attributable_share": 0.018518518518518517
+   },
+   "effective_zeros_sensitivity": [
+    {
+     "epsilon": 0.001,
+     "gate_suppressed": 0,
+     "f_side_zero": 53,
+     "effective_zero": 53,
+     "frac_effective_zero": 0.06162790697674419,
+     "gate_attributable_share": 0.0
+    },
+    {
+     "epsilon": 0.05,
+     "gate_suppressed": 13,
+     "f_side_zero": 53,
+     "effective_zero": 66,
+     "frac_effective_zero": 0.07674418604651163,
+     "gate_attributable_share": 0.19696969696969696
+    }
+   ],
+   "mass_identity": {
+    "sum_D_over_sum_D_prime": 0.570220375630881,
+    "D_prime_weighted_mean_one_minus_P": 0.570220375630881,
+    "abs_difference": 0.0,
+    "max_item_residual_D_minus_gate_times_D_prime": 1.1102230246251565e-16,
+    "holds": true,
+    "gate_removed_mass_share": 0.429779624369119
+   },
+   "tie_block": {
+    "n_P_exactly_1": 0,
+    "frac_P_exactly_1": 0.0,
+    "n_distinct_P": 860,
+    "n_both_correct": 415,
+    "n_both_correct_P_exactly_1": 0,
+    "frac_both_correct_P_exactly_1": 0.0,
+    "note": "Any gate g(P) is constant on this block, so it cannot rank items in it."
+   },
+   "tier1_auc_circular": {
+    "all_eligible": {
+     "D": {
+      "auc": 0.9458878612273094,
+      "n_positive": 734,
+      "n_negative": 71
+     },
+     "D_prime": {
+      "auc": 0.9634263345742027,
+      "n_positive": 734,
+      "n_negative": 71
+     },
+     "one_minus_P": {
+      "auc": 0.5152166404421077,
+      "n_positive": 734,
+      "n_negative": 71
+     }
+    },
+    "within_both_correct": {
+     "D": {
+      "auc": 0.9310317709971689,
+      "n_positive": 374,
+      "n_negative": 34
+     },
+     "D_prime": {
+      "auc": 0.9689367725699906,
+      "n_positive": 374,
+      "n_negative": 34
+     },
+     "one_minus_P": {
+      "auc": 0.4755426234664989,
+      "n_positive": 374,
+      "n_negative": 34
+     }
+    },
+    "gamma_family_all_eligible": {
+     "1.0": 0.9458878612273094,
+     "0.5": 0.9614882757032659,
+     "0.25": 0.9650573742180604,
+     "0.1": 0.9643282035537476
+    }
+   }
+  },
+  {
+   "solver": "Qwen3-4B-Instruct-2507",
+   "n_eligible": 860,
+   "setting_A_accuracy": 0.9523255813953488,
+   "mean_P": 0.9529490904815472,
+   "mean_one_minus_P": 0.047050909518452706,
+   "mean_D": 0.0355855854260653,
+   "mean_D_prime": 0.3906312535276646,
+   "frac_one_minus_P_lt": {
+    "0.01": 0.9418604651162791,
+    "0.001": 0.9337209302325581,
+    "0.05": 0.95
+   },
+   "exact_zeros": {
+    "n_D_zero": 758,
+    "frac_D_zero": 0.8813953488372093,
+    "n_D_prime_zero": 4,
+    "frac_D_prime_zero": 0.004651162790697674,
+    "partition": {
+     "f_side": 2,
+     "gate_only": 754,
+     "both": 2,
+     "underflow": 0
+    },
+    "gate_attributable_share": 0.9947229551451188
+   },
+   "effective_zeros": {
+    "epsilon": 0.01,
+    "gate_suppressed": 808,
+    "f_side_zero": 4,
+    "effective_zero": 812,
+    "frac_effective_zero": 0.9441860465116279,
+    "gate_attributable_share": 0.9950738916256158
+   },
+   "effective_zeros_sensitivity": [
+    {
+     "epsilon": 0.001,
+     "gate_suppressed": 801,
+     "f_side_zero": 4,
+     "effective_zero": 805,
+     "frac_effective_zero": 0.936046511627907,
+     "gate_attributable_share": 0.9950310559006211
+    },
+    {
+     "epsilon": 0.05,
+     "gate_suppressed": 815,
+     "f_side_zero": 4,
+     "effective_zero": 819,
+     "frac_effective_zero": 0.9523255813953488,
+     "gate_attributable_share": 0.9951159951159951
+    }
+   ],
+   "mass_identity": {
+    "sum_D_over_sum_D_prime": 0.09109764030579574,
+    "D_prime_weighted_mean_one_minus_P": 0.09109764030579574,
+    "abs_difference": 0.0,
+    "max_item_residual_D_minus_gate_times_D_prime": 2.465190328815662e-32,
+    "holds": true,
+    "gate_removed_mass_share": 0.9089023596942043
+   },
+   "tie_block": {
+    "n_P_exactly_1": 756,
+    "frac_P_exactly_1": 0.8790697674418605,
+    "n_distinct_P": 91,
+    "n_both_correct": 819,
+    "n_both_correct_P_exactly_1": 756,
+    "frac_both_correct_P_exactly_1": 0.9230769230769231,
+    "note": "Any gate g(P) is constant on this block, so it cannot rank items in it."
+   },
+   "tier1_auc_circular": {
+    "all_eligible": {
+     "D": {
+      "auc": 0.5995826879060412,
+      "n_positive": 334,
+      "n_negative": 518
+     },
+     "D_prime": {
+      "auc": 0.9970233278616513,
+      "n_positive": 334,
+      "n_negative": 518
+     },
+     "one_minus_P": {
+      "auc": 0.5958401729359813,
+      "n_positive": 334,
+      "n_negative": 518
+     }
+    },
+    "within_both_correct": {
+     "D": {
+      "auc": 0.5646555047286185,
+      "n_positive": 304,
+      "n_negative": 512
+     },
+     "D_prime": {
+      "auc": 1.0,
+      "n_positive": 304,
+      "n_negative": 512
+     },
+     "one_minus_P": {
+      "auc": 0.5629722193667763,
+      "n_positive": 304,
+      "n_negative": 512
+     }
+    },
+    "gamma_family_all_eligible": {
+     "1.0": 0.5995826879060412,
+     "0.5": 0.599883245092826,
+     "0.25": 0.6001664624419115,
+     "0.1": 0.6002994011976048
+    }
+   }
+  }
+ ],
+ "decision": {
+  "rule": "H3 SUPPORTED iff mass identity holds on every solver, the highest Setting-A solver's gate share of effective zeros (eps=0.01) >= 0.9, and Spearman(Setting-A accuracy, share) >= 0.8.",
+  "checks": {
+   "i_mass_identity_all_solvers": true,
+   "ii_saturated_solver": "Qwen3-4B-Instruct-2507",
+   "ii_saturated_solver_share": 0.9950738916256158,
+   "ii_pass": true,
+   "iii_spearman_accuracy_vs_share": 0.872081599272381,
+   "iii_pass": true
+  },
+  "verdict": "H3 SUPPORTED",
+  "failing_conditions": [],
+  "limit": "Five solver points; four encoders cluster at Setting-A accuracy 0.27-0.51. Read as a mechanism with a two-cluster check, not a dose-response curve."
+ }
+}

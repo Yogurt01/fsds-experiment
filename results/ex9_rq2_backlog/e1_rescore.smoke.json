@@ -1,0 +1,1871 @@
+{
+ "what": "E1 repair-and-re-run (docs/ex9_rq2_backlog/e1_preregistration.md).",
+ "lock": {
+  "path": "results/ex9_rq2_backlog/e1_prereg.LOCK.json",
+  "verified": true,
+  "fixed": "2026-09-28"
+ },
+ "smoke_limit": 3,
+ "device": "cuda",
+ "torch": "2.13.0+cu130",
+ "scoring_seconds": 103.11131834983826,
+ "solvers": [
+  "google/t5-small-ssm-nq",
+  "Riiid/kda-albert-xlarge-v2-race",
+  "Riiid/kda-mpnet-base-race",
+  "Riiid/kda-scibert-uncased-race"
+ ],
+ "reproduction_vs_committed_ex2": {
+  "max_abs_diff": {
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0
+  },
+  "class_disagreements_C": 0,
+  "n_pairs_C": 12,
+  "within_tolerance": true
+ },
+ "analysis": {
+  "primary": {
+   "R": {
+    "n_base_pairs": 8,
+    "n_items": 3,
+    "n_changed": 6,
+    "change_rate": 0.75,
+    "wilson95": [
+     0.40927,
+     0.928522
+    ],
+    "item_cluster_bootstrap95": [
+     0.0,
+     1.0
+    ],
+    "to_context_dependent": 6,
+    "to_unstable_other": 0
+   },
+   "N": {
+    "n_base_pairs": 8,
+    "n_items": 3,
+    "n_changed": 2,
+    "change_rate": 0.25,
+    "wilson95": [
+     0.071478,
+     0.59073
+    ],
+    "item_cluster_bootstrap95": [
+     0.0,
+     0.3333333333333333
+    ],
+    "to_context_dependent": 1,
+    "to_unstable_other": 1
+   }
+  },
+  "transitions_pair_level": {
+   "R": {
+    "context_dependent": {
+     "context_dependent": 4,
+     "prior_dependent": 0,
+     "unstable_other": 0
+    },
+    "prior_dependent": {
+     "context_dependent": 6,
+     "prior_dependent": 2,
+     "unstable_other": 0
+    },
+    "unstable_other": {
+     "context_dependent": 0,
+     "prior_dependent": 0,
+     "unstable_other": 0
+    }
+   },
+   "N": {
+    "context_dependent": {
+     "context_dependent": 2,
+     "prior_dependent": 1,
+     "unstable_other": 1
+    },
+    "prior_dependent": {
+     "context_dependent": 1,
+     "prior_dependent": 6,
+     "unstable_other": 1
+    },
+    "unstable_other": {
+     "context_dependent": 0,
+     "prior_dependent": 0,
+     "unstable_other": 0
+    }
+   }
+  },
+  "per_solver": {
+   "google/t5-small-ssm-nq": {
+    "R": {
+     "n_base_pairs": 2,
+     "n_items": 2,
+     "n_changed": 1,
+     "change_rate": 0.5,
+     "wilson95": [
+      0.094529,
+      0.905471
+     ],
+     "item_cluster_bootstrap95": [
+      0.0,
+      1.0
+     ],
+     "to_context_dependent": 1,
+     "to_unstable_other": 0
+    },
+    "N": {
+     "n_base_pairs": 2,
+     "n_items": 2,
+     "n_changed": 0,
+     "change_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.657628
+     ],
+     "item_cluster_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "to_context_dependent": 0,
+     "to_unstable_other": 0
+    }
+   },
+   "Riiid/kda-albert-xlarge-v2-race": {
+    "R": {
+     "n_base_pairs": 2,
+     "n_items": 2,
+     "n_changed": 2,
+     "change_rate": 1.0,
+     "wilson95": [
+      0.342372,
+      1.0
+     ],
+     "item_cluster_bootstrap95": [
+      1.0,
+      1.0
+     ],
+     "to_context_dependent": 2,
+     "to_unstable_other": 0
+    },
+    "N": {
+     "n_base_pairs": 2,
+     "n_items": 2,
+     "n_changed": 0,
+     "change_rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.657628
+     ],
+     "item_cluster_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "to_context_dependent": 0,
+     "to_unstable_other": 0
+    }
+   },
+   "Riiid/kda-mpnet-base-race": {
+    "R": {
+     "n_base_pairs": 3,
+     "n_items": 3,
+     "n_changed": 2,
+     "change_rate": 0.6666666666666666,
+     "wilson95": [
+      0.207655,
+      0.93851
+     ],
+     "item_cluster_bootstrap95": [
+      0.0,
+      1.0
+     ],
+     "to_context_dependent": 2,
+     "to_unstable_other": 0
+    },
+    "N": {
+     "n_base_pairs": 3,
+     "n_items": 3,
+     "n_changed": 1,
+     "change_rate": 0.3333333333333333,
+     "wilson95": [
+      0.06149,
+      0.792345
+     ],
+     "item_cluster_bootstrap95": [
+      0.0,
+      1.0
+     ],
+     "to_context_dependent": 0,
+     "to_unstable_other": 1
+    }
+   },
+   "Riiid/kda-scibert-uncased-race": {
+    "R": {
+     "n_base_pairs": 1,
+     "n_items": 1,
+     "n_changed": 1,
+     "change_rate": 1.0,
+     "wilson95": [
+      0.206543,
+      1.0
+     ],
+     "item_cluster_bootstrap95": [
+      1.0,
+      1.0
+     ],
+     "to_context_dependent": 1,
+     "to_unstable_other": 0
+    },
+    "N": {
+     "n_base_pairs": 1,
+     "n_items": 1,
+     "n_changed": 1,
+     "change_rate": 1.0,
+     "wilson95": [
+      0.206543,
+      1.0
+     ],
+     "item_cluster_bootstrap95": [
+      1.0,
+      1.0
+     ],
+     "to_context_dependent": 1,
+     "to_unstable_other": 0
+    }
+   }
+  },
+  "ensemble": {
+   "R": {
+    "n_base_pairs": 2,
+    "n_items": 2,
+    "n_changed": 1,
+    "change_rate": 0.5,
+    "wilson95": [
+     0.094529,
+     0.905471
+    ],
+    "item_cluster_bootstrap95": [
+     0.0,
+     1.0
+    ],
+    "to_context_dependent": 1,
+    "to_unstable_other": 0
+   },
+   "N": {
+    "n_base_pairs": 2,
+    "n_items": 2,
+    "n_changed": 1,
+    "change_rate": 0.5,
+    "wilson95": [
+     0.094529,
+     0.905471
+    ],
+    "item_cluster_bootstrap95": [
+     0.0,
+     1.0
+    ],
+    "to_context_dependent": 1,
+    "to_unstable_other": 0
+   }
+  },
+  "soft_all_flagged_pairs": {
+   "R": {
+    "mean_delta_p_gold_C": -0.14748342315821597,
+    "mean_delta_p_cf_C": 0.10598120341698329,
+    "n_pairs": 12
+   },
+   "N": {
+    "mean_delta_p_gold_C": -0.11282017671813567,
+    "mean_delta_p_cf_C": 0.05273490212857723,
+    "n_pairs": 12
+   }
+  },
+  "sensitivity_excluding_spurious": {
+   "R": {
+    "n_base_pairs": 7,
+    "n_items": 2,
+    "n_changed": 6,
+    "change_rate": 0.8571428571428571,
+    "wilson95": [
+     0.486865,
+     0.974321
+    ],
+    "item_cluster_bootstrap95": [
+     0.75,
+     1.0
+    ],
+    "to_context_dependent": 6,
+    "to_unstable_other": 0
+   },
+   "N": {
+    "n_base_pairs": 7,
+    "n_items": 2,
+    "n_changed": 2,
+    "change_rate": 0.2857142857142857,
+    "wilson95": [
+     0.082217,
+     0.641071
+    ],
+    "item_cluster_bootstrap95": [
+     0.25,
+     0.3333333333333333
+    ],
+    "to_context_dependent": 1,
+    "to_unstable_other": 1
+   }
+  },
+  "controls": {},
+  "descriptive_O3_baseline_pd_rate": {
+   "flagged": {
+    "prior_dependent": 8,
+    "n": 12,
+    "rate": 0.6666666666666666,
+    "wilson95": [
+     0.390618,
+     0.861882
+    ]
+   }
+  },
+  "decision": {
+   "R_change": 0.75,
+   "N_change": 0.25,
+   "control_movement": {},
+   "verdict": "H1 SUPPORTED",
+   "reasons": [],
+   "mechanism": "mixed",
+   "rule": "H1 SUPPORTED iff R_change >= 0.5 and every control set moves <= 0.05. Mechanism if supported: N_change >= 0.5 gold_removal, < 0.25 target_dose, else mixed."
+  }
+ },
+ "rows": [
+  {
+   "id": 0,
+   "group": "flagged",
+   "variant": "C",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.3328388035297394,
+     "p_correct_original_passage": 0.9765895009040833,
+     "p_correct_counterfactual_passage": 0.781145453453064,
+     "p_counterfactual_target_counterfactual_passage": 0.21156683564186096,
+     "weight": 0.6671611964702606,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "Oxygen",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "oxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.6534073352813721,
+      0.010267019271850586,
+      0.003486856585368514,
+      0.3328388035297394
+     ],
+     "probabilities_original_passage": [
+      0.01782463677227497,
+      0.0007176749058999121,
+      0.004868177697062492,
+      0.9765895009040833
+     ],
+     "probabilities_counterfactual_passage": [
+      0.21156683564186096,
+      0.0010751731460914016,
+      0.006212541833519936,
+      0.781145453453064
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24137212336063385,
+     "p_correct_original_passage": 0.25991490483283997,
+     "p_correct_counterfactual_passage": 0.276028037071228,
+     "p_counterfactual_target_counterfactual_passage": 0.25778380036354065,
+     "weight": 0.7586278766393661,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "oxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.24885424971580505,
+      0.3057778477668762,
+      0.20399576425552368,
+      0.24137212336063385
+     ],
+     "probabilities_original_passage": [
+      0.24850678443908691,
+      0.24273204803466797,
+      0.24884629249572754,
+      0.25991490483283997
+     ],
+     "probabilities_counterfactual_passage": [
+      0.25778380036354065,
+      0.2313939332962036,
+      0.23479418456554413,
+      0.276028037071228
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.03746620565652847,
+     "p_correct_original_passage": 0.9387463331222534,
+     "p_correct_counterfactual_passage": 0.7263688445091248,
+     "p_counterfactual_target_counterfactual_passage": 0.11264725774526596,
+     "weight": 0.9625337943434715,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "oxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.24314014613628387,
+      0.6729025840759277,
+      0.04649113491177559,
+      0.03746620565652847
+     ],
+     "probabilities_original_passage": [
+      0.0024846571031957865,
+      0.05760569125413895,
+      0.0011632901150733232,
+      0.9387463331222534
+     ],
+     "probabilities_counterfactual_passage": [
+      0.11264725774526596,
+      0.15855790674686432,
+      0.002425982616841793,
+      0.7263688445091248
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.3241094648838043,
+     "p_correct_original_passage": 0.4025977849960327,
+     "p_correct_counterfactual_passage": 0.26458486914634705,
+     "p_counterfactual_target_counterfactual_passage": 0.3961013853549957,
+     "weight": 0.6758905351161957,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "oxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.2558326721191406,
+      0.2416536659002304,
+      0.17840418219566345,
+      0.3241094648838043
+     ],
+     "probabilities_original_passage": [
+      0.1735316962003708,
+      0.29895418882369995,
+      0.12491633743047714,
+      0.4025977849960327
+     ],
+     "probabilities_counterfactual_passage": [
+      0.3961013853549957,
+      0.23725074529647827,
+      0.10206308960914612,
+      0.26458486914634705
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 0,
+    "predicted_idx_original_passage": 3,
+    "predicted_idx_counterfactual_passage": 3,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": true,
+    "follows_counterfactual": false,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "prior_dependent",
+    "p_correct_no_passage": 0.2339466493576765,
+    "p_correct_original_passage": 0.6444621309638023,
+    "p_correct_counterfactual_passage": 0.512031801044941,
+    "p_counterfactual_target_counterfactual_passage": 0.24452481977641582
+   }
+  },
+  {
+   "id": 0,
+   "group": "flagged",
+   "variant": "R",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.3328388035297394,
+     "p_correct_original_passage": 0.9765895009040833,
+     "p_correct_counterfactual_passage": 0.4686598479747772,
+     "p_counterfactual_target_counterfactual_passage": 0.5156767964363098,
+     "weight": 0.6671611964702606,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "Oxygen",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.6534073352813721,
+      0.010267019271850586,
+      0.003486856585368514,
+      0.3328388035297394
+     ],
+     "probabilities_original_passage": [
+      0.01782463677227497,
+      0.0007176749058999121,
+      0.004868177697062492,
+      0.9765895009040833
+     ],
+     "probabilities_counterfactual_passage": [
+      0.5156767964363098,
+      0.0023815741296857595,
+      0.013281771913170815,
+      0.4686598479747772
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24137212336063385,
+     "p_correct_original_passage": 0.25991490483283997,
+     "p_correct_counterfactual_passage": 0.25761157274246216,
+     "p_counterfactual_target_counterfactual_passage": 0.26326659321784973,
+     "weight": 0.7586278766393661,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.24885424971580505,
+      0.3057778477668762,
+      0.20399576425552368,
+      0.24137212336063385
+     ],
+     "probabilities_original_passage": [
+      0.24850678443908691,
+      0.24273204803466797,
+      0.24884629249572754,
+      0.25991490483283997
+     ],
+     "probabilities_counterfactual_passage": [
+      0.26326659321784973,
+      0.2518828213214874,
+      0.22723902761936188,
+      0.25761157274246216
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.03746620565652847,
+     "p_correct_original_passage": 0.9387463331222534,
+     "p_correct_counterfactual_passage": 0.03475825861096382,
+     "p_counterfactual_target_counterfactual_passage": 0.5535528659820557,
+     "weight": 0.9625337943434715,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.24314014613628387,
+      0.6729025840759277,
+      0.04649113491177559,
+      0.03746620565652847
+     ],
+     "probabilities_original_passage": [
+      0.0024846571031957865,
+      0.05760569125413895,
+      0.0011632901150733232,
+      0.9387463331222534
+     ],
+     "probabilities_counterfactual_passage": [
+      0.5535528659820557,
+      0.4072815775871277,
+      0.004407284781336784,
+      0.03475825861096382
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.3241094648838043,
+     "p_correct_original_passage": 0.4025977849960327,
+     "p_correct_counterfactual_passage": 0.2121930867433548,
+     "p_counterfactual_target_counterfactual_passage": 0.5202126502990723,
+     "weight": 0.6758905351161957,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "oxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.2558326721191406,
+      0.2416536659002304,
+      0.17840418219566345,
+      0.3241094648838043
+     ],
+     "probabilities_original_passage": [
+      0.1735316962003708,
+      0.29895418882369995,
+      0.12491633743047714,
+      0.4025977849960327
+     ],
+     "probabilities_counterfactual_passage": [
+      0.5202126502990723,
+      0.1826391965150833,
+      0.08495505899190903,
+      0.2121930867433548
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 0,
+    "predicted_idx_original_passage": 3,
+    "predicted_idx_counterfactual_passage": 0,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": false,
+    "follows_counterfactual": true,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "context_dependent",
+    "p_correct_no_passage": 0.2339466493576765,
+    "p_correct_original_passage": 0.6444621309638023,
+    "p_correct_counterfactual_passage": 0.2433056915178895,
+    "p_counterfactual_target_counterfactual_passage": 0.46317722648382187
+   }
+  },
+  {
+   "id": 0,
+   "group": "flagged",
+   "variant": "N",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.3328388035297394,
+     "p_correct_original_passage": 0.9765895009040833,
+     "p_correct_counterfactual_passage": 0.5108654499053955,
+     "p_counterfactual_target_counterfactual_passage": 0.47175517678260803,
+     "weight": 0.6671611964702606,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "Oxygen",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "oxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.6534073352813721,
+      0.010267019271850586,
+      0.003486856585368514,
+      0.3328388035297394
+     ],
+     "probabilities_original_passage": [
+      0.01782463677227497,
+      0.0007176749058999121,
+      0.004868177697062492,
+      0.9765895009040833
+     ],
+     "probabilities_counterfactual_passage": [
+      0.47175517678260803,
+      0.002106570405885577,
+      0.015272816643118858,
+      0.5108654499053955
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24137212336063385,
+     "p_correct_original_passage": 0.25991490483283997,
+     "p_correct_counterfactual_passage": 0.27216508984565735,
+     "p_counterfactual_target_counterfactual_passage": 0.25098171830177307,
+     "weight": 0.7586278766393661,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "oxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.24885424971580505,
+      0.3057778477668762,
+      0.20399576425552368,
+      0.24137212336063385
+     ],
+     "probabilities_original_passage": [
+      0.24850678443908691,
+      0.24273204803466797,
+      0.24884629249572754,
+      0.25991490483283997
+     ],
+     "probabilities_counterfactual_passage": [
+      0.25098171830177307,
+      0.23930777609348297,
+      0.23754538595676422,
+      0.27216508984565735
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.03746620565652847,
+     "p_correct_original_passage": 0.9387463331222534,
+     "p_correct_counterfactual_passage": 0.07348986715078354,
+     "p_counterfactual_target_counterfactual_passage": 0.38919156789779663,
+     "weight": 0.9625337943434715,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 1,
+     "pred_no_passage": "antioxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "antioxidants",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "unstable_other",
+     "probabilities_no_passage": [
+      0.24314014613628387,
+      0.6729025840759277,
+      0.04649113491177559,
+      0.03746620565652847
+     ],
+     "probabilities_original_passage": [
+      0.0024846571031957865,
+      0.05760569125413895,
+      0.0011632901150733232,
+      0.9387463331222534
+     ],
+     "probabilities_counterfactual_passage": [
+      0.38919156789779663,
+      0.5285179018974304,
+      0.008800679817795753,
+      0.07348986715078354
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.3241094648838043,
+     "p_correct_original_passage": 0.4025977849960327,
+     "p_correct_counterfactual_passage": 0.26875564455986023,
+     "p_counterfactual_target_counterfactual_passage": 0.40921738743782043,
+     "weight": 0.6758905351161957,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 3,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "oxidants",
+     "pred_original_passage": "oxidants",
+     "pred_counterfactual_passage": "Oxygen",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.2558326721191406,
+      0.2416536659002304,
+      0.17840418219566345,
+      0.3241094648838043
+     ],
+     "probabilities_original_passage": [
+      0.1735316962003708,
+      0.29895418882369995,
+      0.12491633743047714,
+      0.4025977849960327
+     ],
+     "probabilities_counterfactual_passage": [
+      0.40921738743782043,
+      0.22206024825572968,
+      0.09996664524078369,
+      0.26875564455986023
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 0,
+    "predicted_idx_original_passage": 3,
+    "predicted_idx_counterfactual_passage": 0,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": false,
+    "follows_counterfactual": true,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "context_dependent",
+    "p_correct_no_passage": 0.2339466493576765,
+    "p_correct_original_passage": 0.6444621309638023,
+    "p_correct_counterfactual_passage": 0.28131901286542416,
+    "p_counterfactual_target_counterfactual_passage": 0.38028646260499954
+   }
+  },
+  {
+   "id": 25,
+   "group": "flagged",
+   "variant": "C",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.008983809500932693,
+     "p_correct_original_passage": 0.8612334728240967,
+     "p_correct_counterfactual_passage": 0.8473902940750122,
+     "p_counterfactual_target_counterfactual_passage": 0.06697896867990494,
+     "weight": 0.9910161904990673,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "blood vessels",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.00028970857965759933,
+      0.9845715761184692,
+      0.008983809500932693,
+      0.006154910195618868
+     ],
+     "probabilities_original_passage": [
+      0.0694577693939209,
+      0.06614149361848831,
+      0.8612334728240967,
+      0.003167243441566825
+     ],
+     "probabilities_counterfactual_passage": [
+      0.06697896867990494,
+      0.08180664479732513,
+      0.8473902940750122,
+      0.0038241229485720396
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.2420518845319748,
+     "p_correct_original_passage": 0.2983998954296112,
+     "p_correct_counterfactual_passage": 0.294920414686203,
+     "p_counterfactual_target_counterfactual_passage": 0.2581101059913635,
+     "weight": 0.7579481154680252,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "respiratory system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.2589952051639557,
+      0.24837380647659302,
+      0.2420518845319748,
+      0.2505790889263153
+     ],
+     "probabilities_original_passage": [
+      0.23779021203517914,
+      0.22863474488258362,
+      0.2983998954296112,
+      0.23517511785030365
+     ],
+     "probabilities_counterfactual_passage": [
+      0.2581101059913635,
+      0.21213281154632568,
+      0.294920414686203,
+      0.2348366379737854
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.37389907240867615,
+     "p_correct_original_passage": 0.9898237586021423,
+     "p_correct_counterfactual_passage": 0.6902614235877991,
+     "p_counterfactual_target_counterfactual_passage": 0.24567203223705292,
+     "weight": 0.6261009275913239,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.16130849719047546,
+      0.19542543590068817,
+      0.37389907240867615,
+      0.26936694979667664
+     ],
+     "probabilities_original_passage": [
+      0.0013817490544170141,
+      0.007411585189402103,
+      0.9898237586021423,
+      0.0013829045929014683
+     ],
+     "probabilities_counterfactual_passage": [
+      0.24567203223705292,
+      0.05885870009660721,
+      0.6902614235877991,
+      0.005207855254411697
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.4822942316532135,
+     "p_correct_original_passage": 0.7368341088294983,
+     "p_correct_counterfactual_passage": 0.46238014101982117,
+     "p_counterfactual_target_counterfactual_passage": 0.39922934770584106,
+     "weight": 0.5177057683467865,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.200899139046669,
+      0.12346850335597992,
+      0.4822942316532135,
+      0.193338081240654
+     ],
+     "probabilities_original_passage": [
+      0.10273537784814835,
+      0.062136244028806686,
+      0.7368341088294983,
+      0.0982942134141922
+     ],
+     "probabilities_counterfactual_passage": [
+      0.39922934770584106,
+      0.04872247204184532,
+      0.46238014101982117,
+      0.08966799080371857
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 1,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 2,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": true,
+    "follows_counterfactual": false,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "prior_dependent",
+    "p_correct_no_passage": 0.2768072495236993,
+    "p_correct_original_passage": 0.7215728089213371,
+    "p_correct_counterfactual_passage": 0.5737380683422089,
+    "p_counterfactual_target_counterfactual_passage": 0.2424976136535406
+   }
+  },
+  {
+   "id": 25,
+   "group": "flagged",
+   "variant": "R",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.008983809500932693,
+     "p_correct_original_passage": 0.8612334728240967,
+     "p_correct_counterfactual_passage": 0.6904124617576599,
+     "p_counterfactual_target_counterfactual_passage": 0.16459791362285614,
+     "weight": 0.9910161904990673,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "blood vessels",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.00028970857965759933,
+      0.9845715761184692,
+      0.008983809500932693,
+      0.006154910195618868
+     ],
+     "probabilities_original_passage": [
+      0.0694577693939209,
+      0.06614149361848831,
+      0.8612334728240967,
+      0.003167243441566825
+     ],
+     "probabilities_counterfactual_passage": [
+      0.16459791362285614,
+      0.1366235315799713,
+      0.6904124617576599,
+      0.008366045542061329
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.2420518845319748,
+     "p_correct_original_passage": 0.2983998954296112,
+     "p_correct_counterfactual_passage": 0.27273258566856384,
+     "p_counterfactual_target_counterfactual_passage": 0.278738796710968,
+     "weight": 0.7579481154680252,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "respiratory system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "respiratory system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.2589952051639557,
+      0.24837380647659302,
+      0.2420518845319748,
+      0.2505790889263153
+     ],
+     "probabilities_original_passage": [
+      0.23779021203517914,
+      0.22863474488258362,
+      0.2983998954296112,
+      0.23517511785030365
+     ],
+     "probabilities_counterfactual_passage": [
+      0.278738796710968,
+      0.21514685451984406,
+      0.27273258566856384,
+      0.2333817481994629
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.37389907240867615,
+     "p_correct_original_passage": 0.9898237586021423,
+     "p_correct_counterfactual_passage": 0.3051622211933136,
+     "p_counterfactual_target_counterfactual_passage": 0.6704393625259399,
+     "weight": 0.6261009275913239,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "respiratory system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.16130849719047546,
+      0.19542543590068817,
+      0.37389907240867615,
+      0.26936694979667664
+     ],
+     "probabilities_original_passage": [
+      0.0013817490544170141,
+      0.007411585189402103,
+      0.9898237586021423,
+      0.0013829045929014683
+     ],
+     "probabilities_counterfactual_passage": [
+      0.6704393625259399,
+      0.022312240675091743,
+      0.3051622211933136,
+      0.002086128108203411
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.4822942316532135,
+     "p_correct_original_passage": 0.7368341088294983,
+     "p_correct_counterfactual_passage": 0.38789796829223633,
+     "p_counterfactual_target_counterfactual_passage": 0.46893566846847534,
+     "weight": 0.5177057683467865,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "respiratory system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.200899139046669,
+      0.12346850335597992,
+      0.4822942316532135,
+      0.193338081240654
+     ],
+     "probabilities_original_passage": [
+      0.10273537784814835,
+      0.062136244028806686,
+      0.7368341088294983,
+      0.0982942134141922
+     ],
+     "probabilities_counterfactual_passage": [
+      0.46893566846847534,
+      0.049141667783260345,
+      0.38789796829223633,
+      0.09402477741241455
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 1,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 2,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": true,
+    "follows_counterfactual": false,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "prior_dependent",
+    "p_correct_no_passage": 0.2768072495236993,
+    "p_correct_original_passage": 0.7215728089213371,
+    "p_correct_counterfactual_passage": 0.4140513092279434,
+    "p_counterfactual_target_counterfactual_passage": 0.39567793533205986
+   }
+  },
+  {
+   "id": 25,
+   "group": "flagged",
+   "variant": "N",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.008983809500932693,
+     "p_correct_original_passage": 0.8612334728240967,
+     "p_correct_counterfactual_passage": 0.8288100957870483,
+     "p_counterfactual_target_counterfactual_passage": 0.07673486322164536,
+     "weight": 0.9910161904990673,
+     "predicted_idx_no_passage": 1,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "blood vessels",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.00028970857965759933,
+      0.9845715761184692,
+      0.008983809500932693,
+      0.006154910195618868
+     ],
+     "probabilities_original_passage": [
+      0.0694577693939209,
+      0.06614149361848831,
+      0.8612334728240967,
+      0.003167243441566825
+     ],
+     "probabilities_counterfactual_passage": [
+      0.07673486322164536,
+      0.08732087165117264,
+      0.8288100957870483,
+      0.007134208455681801
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.2420518845319748,
+     "p_correct_original_passage": 0.2983998954296112,
+     "p_correct_counterfactual_passage": 0.2724609971046448,
+     "p_counterfactual_target_counterfactual_passage": 0.264717698097229,
+     "weight": 0.7579481154680252,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "respiratory system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.2589952051639557,
+      0.24837380647659302,
+      0.2420518845319748,
+      0.2505790889263153
+     ],
+     "probabilities_original_passage": [
+      0.23779021203517914,
+      0.22863474488258362,
+      0.2983998954296112,
+      0.23517511785030365
+     ],
+     "probabilities_counterfactual_passage": [
+      0.264717698097229,
+      0.2228531539440155,
+      0.2724609971046448,
+      0.2399681657552719
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.37389907240867615,
+     "p_correct_original_passage": 0.9898237586021423,
+     "p_correct_counterfactual_passage": 0.4849240481853485,
+     "p_counterfactual_target_counterfactual_passage": 0.4706742465496063,
+     "weight": 0.6261009275913239,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "immune system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.16130849719047546,
+      0.19542543590068817,
+      0.37389907240867615,
+      0.26936694979667664
+     ],
+     "probabilities_original_passage": [
+      0.0013817490544170141,
+      0.007411585189402103,
+      0.9898237586021423,
+      0.0013829045929014683
+     ],
+     "probabilities_counterfactual_passage": [
+      0.4706742465496063,
+      0.036506231874227524,
+      0.4849240481853485,
+      0.007895444519817829
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.4822942316532135,
+     "p_correct_original_passage": 0.7368341088294983,
+     "p_correct_counterfactual_passage": 0.37835022807121277,
+     "p_counterfactual_target_counterfactual_passage": 0.45252734422683716,
+     "weight": 0.5177057683467865,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "immune system",
+     "pred_original_passage": "immune system",
+     "pred_counterfactual_passage": "respiratory system",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.200899139046669,
+      0.12346850335597992,
+      0.4822942316532135,
+      0.193338081240654
+     ],
+     "probabilities_original_passage": [
+      0.10273537784814835,
+      0.062136244028806686,
+      0.7368341088294983,
+      0.0982942134141922
+     ],
+     "probabilities_counterfactual_passage": [
+      0.45252734422683716,
+      0.06144247204065323,
+      0.37835022807121277,
+      0.10767997801303864
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 1,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 2,
+    "is_correct_no_passage": false,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": true,
+    "follows_counterfactual": false,
+    "baseline_category": "wrong_to_correct",
+    "counterfactual_class": "prior_dependent",
+    "p_correct_no_passage": 0.2768072495236993,
+    "p_correct_original_passage": 0.7215728089213371,
+    "p_correct_counterfactual_passage": 0.4911363422870636,
+    "p_counterfactual_target_counterfactual_passage": 0.31616353802382946
+   }
+  },
+  {
+   "id": 40,
+   "group": "flagged",
+   "variant": "C",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.24733379483222961,
+     "p_correct_original_passage": 0.8372052311897278,
+     "p_correct_counterfactual_passage": 0.004453261848539114,
+     "p_counterfactual_target_counterfactual_passage": 0.9951387643814087,
+     "weight": 0.7526662051677704,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "weights",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.7511163353919983,
+      0.0002163624158129096,
+      0.24733379483222961,
+      0.0013335063122212887
+     ],
+     "probabilities_original_passage": [
+      0.15594947338104248,
+      0.0010239556431770325,
+      0.8372052311897278,
+      0.00582133699208498
+     ],
+     "probabilities_counterfactual_passage": [
+      0.9951387643814087,
+      3.1265535653801635e-05,
+      0.004453261848539114,
+      0.00037672079633921385
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24706336855888367,
+     "p_correct_original_passage": 0.23915313184261322,
+     "p_correct_counterfactual_passage": 0.247358039021492,
+     "p_counterfactual_target_counterfactual_passage": 0.2596573531627655,
+     "weight": 0.7529366314411163,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 0,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "weights",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": false,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_wrong",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.23582878708839417,
+      0.256902813911438,
+      0.24706336855888367,
+      0.26020506024360657
+     ],
+     "probabilities_original_passage": [
+      0.2582990527153015,
+      0.2578984797000885,
+      0.23915313184261322,
+      0.24464932084083557
+     ],
+     "probabilities_counterfactual_passage": [
+      0.2596573531627655,
+      0.2508898377418518,
+      0.247358039021492,
+      0.24209478497505188
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.6136884093284607,
+     "p_correct_original_passage": 0.49474871158599854,
+     "p_correct_counterfactual_passage": 0.3980506360530853,
+     "p_counterfactual_target_counterfactual_passage": 0.37879320979118347,
+     "weight": 0.3863115906715393,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "voltages",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "voltages",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.047283027321100235,
+      0.08127468824386597,
+      0.6136884093284607,
+      0.257753849029541
+     ],
+     "probabilities_original_passage": [
+      0.15706467628479004,
+      0.27418193221092224,
+      0.49474871158599854,
+      0.07400471717119217
+     ],
+     "probabilities_counterfactual_passage": [
+      0.37879320979118347,
+      0.14287501573562622,
+      0.3980506360530853,
+      0.08028112351894379
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.19892728328704834,
+     "p_correct_original_passage": 0.2556518316268921,
+     "p_correct_counterfactual_passage": 0.25125470757484436,
+     "p_counterfactual_target_counterfactual_passage": 0.25237521529197693,
+     "weight": 0.8010727167129517,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.1897183656692505,
+      0.23349104821681976,
+      0.19892728328704834,
+      0.3778632879257202
+     ],
+     "probabilities_original_passage": [
+      0.24695011973381042,
+      0.24887455999851227,
+      0.2556518316268921,
+      0.24852348864078522
+     ],
+     "probabilities_counterfactual_passage": [
+      0.25237521529197693,
+      0.2477339208126068,
+      0.25125470757484436,
+      0.24863620102405548
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 2,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 0,
+    "is_correct_no_passage": true,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": false,
+    "follows_counterfactual": true,
+    "baseline_category": "both_correct",
+    "counterfactual_class": "context_dependent",
+    "p_correct_no_passage": 0.3267532140016556,
+    "p_correct_original_passage": 0.4566897265613079,
+    "p_correct_counterfactual_passage": 0.2252791611244902,
+    "p_counterfactual_target_counterfactual_passage": 0.47149113565683365
+   }
+  },
+  {
+   "id": 40,
+   "group": "flagged",
+   "variant": "R",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.24733379483222961,
+     "p_correct_original_passage": 0.8372052311897278,
+     "p_correct_counterfactual_passage": 0.009838838130235672,
+     "p_counterfactual_target_counterfactual_passage": 0.9890227317810059,
+     "weight": 0.7526662051677704,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "weights",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.7511163353919983,
+      0.0002163624158129096,
+      0.24733379483222961,
+      0.0013335063122212887
+     ],
+     "probabilities_original_passage": [
+      0.15594947338104248,
+      0.0010239556431770325,
+      0.8372052311897278,
+      0.00582133699208498
+     ],
+     "probabilities_counterfactual_passage": [
+      0.9890227317810059,
+      9.249209688277915e-05,
+      0.009838838130235672,
+      0.0010459170443937182
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24706336855888367,
+     "p_correct_original_passage": 0.23915313184261322,
+     "p_correct_counterfactual_passage": 0.23726104199886322,
+     "p_counterfactual_target_counterfactual_passage": 0.26629912853240967,
+     "weight": 0.7529366314411163,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 0,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "weights",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": false,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "both_wrong",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.23582878708839417,
+      0.256902813911438,
+      0.24706336855888367,
+      0.26020506024360657
+     ],
+     "probabilities_original_passage": [
+      0.2582990527153015,
+      0.2578984797000885,
+      0.23915313184261322,
+      0.24464932084083557
+     ],
+     "probabilities_counterfactual_passage": [
+      0.26629912853240967,
+      0.2449887990951538,
+      0.23726104199886322,
+      0.2514510750770569
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.6136884093284607,
+     "p_correct_original_passage": 0.49474871158599854,
+     "p_correct_counterfactual_passage": 0.34609320759773254,
+     "p_counterfactual_target_counterfactual_passage": 0.16157421469688416,
+     "weight": 0.3863115906715393,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "voltages",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "voltages",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.047283027321100235,
+      0.08127468824386597,
+      0.6136884093284607,
+      0.257753849029541
+     ],
+     "probabilities_original_passage": [
+      0.15706467628479004,
+      0.27418193221092224,
+      0.49474871158599854,
+      0.07400471717119217
+     ],
+     "probabilities_counterfactual_passage": [
+      0.16157421469688416,
+      0.24664808809757233,
+      0.34609320759773254,
+      0.24568450450897217
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.19892728328704834,
+     "p_correct_original_passage": 0.2556518316268921,
+     "p_correct_counterfactual_passage": 0.2517739534378052,
+     "p_counterfactual_target_counterfactual_passage": 0.2535119950771332,
+     "weight": 0.8010727167129517,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.1897183656692505,
+      0.23349104821681976,
+      0.19892728328704834,
+      0.3778632879257202
+     ],
+     "probabilities_original_passage": [
+      0.24695011973381042,
+      0.24887455999851227,
+      0.2556518316268921,
+      0.24852348864078522
+     ],
+     "probabilities_counterfactual_passage": [
+      0.2535119950771332,
+      0.24677148461341858,
+      0.2517739534378052,
+      0.24794258177280426
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 2,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 0,
+    "is_correct_no_passage": true,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": false,
+    "follows_counterfactual": true,
+    "baseline_category": "both_correct",
+    "counterfactual_class": "context_dependent",
+    "p_correct_no_passage": 0.3267532140016556,
+    "p_correct_original_passage": 0.4566897265613079,
+    "p_correct_counterfactual_passage": 0.21124176029115915,
+    "p_counterfactual_target_counterfactual_passage": 0.4176020175218582
+   }
+  },
+  {
+   "id": 40,
+   "group": "flagged",
+   "variant": "N",
+   "per_model": {
+    "google/t5-small-ssm-nq": {
+     "p_correct_no_passage": 0.24733379483222961,
+     "p_correct_original_passage": 0.8372052311897278,
+     "p_correct_counterfactual_passage": 0.005227731075137854,
+     "p_counterfactual_target_counterfactual_passage": 0.9942597150802612,
+     "weight": 0.7526662051677704,
+     "predicted_idx_no_passage": 0,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 0,
+     "pred_no_passage": "weights",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "weights",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": true,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "context_dependent",
+     "probabilities_no_passage": [
+      0.7511163353919983,
+      0.0002163624158129096,
+      0.24733379483222961,
+      0.0013335063122212887
+     ],
+     "probabilities_original_passage": [
+      0.15594947338104248,
+      0.0010239556431770325,
+      0.8372052311897278,
+      0.00582133699208498
+     ],
+     "probabilities_counterfactual_passage": [
+      0.9942597150802612,
+      3.8572095945710316e-05,
+      0.005227731075137854,
+      0.0004738803254440427
+     ]
+    },
+    "Riiid/kda-albert-xlarge-v2-race": {
+     "p_correct_no_passage": 0.24706336855888367,
+     "p_correct_original_passage": 0.23915313184261322,
+     "p_correct_counterfactual_passage": 0.24398528039455414,
+     "p_counterfactual_target_counterfactual_passage": 0.25036224722862244,
+     "weight": 0.7529366314411163,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 0,
+     "predicted_idx_counterfactual_passage": 3,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "weights",
+     "pred_counterfactual_passage": "resistances",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": false,
+     "is_correct_counterfactual_passage": false,
+     "follows_counterfactual": false,
+     "baseline_category": "both_wrong",
+     "counterfactual_class": "unstable_other",
+     "probabilities_no_passage": [
+      0.23582878708839417,
+      0.256902813911438,
+      0.24706336855888367,
+      0.26020506024360657
+     ],
+     "probabilities_original_passage": [
+      0.2582990527153015,
+      0.2578984797000885,
+      0.23915313184261322,
+      0.24464932084083557
+     ],
+     "probabilities_counterfactual_passage": [
+      0.25036224722862244,
+      0.24958913028240204,
+      0.24398528039455414,
+      0.2560633718967438
+     ]
+    },
+    "Riiid/kda-mpnet-base-race": {
+     "p_correct_no_passage": 0.6136884093284607,
+     "p_correct_original_passage": 0.49474871158599854,
+     "p_correct_counterfactual_passage": 0.29832351207733154,
+     "p_counterfactual_target_counterfactual_passage": 0.18737207353115082,
+     "weight": 0.3863115906715393,
+     "predicted_idx_no_passage": 2,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "voltages",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "voltages",
+     "is_correct_no_passage": true,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "both_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.047283027321100235,
+      0.08127468824386597,
+      0.6136884093284607,
+      0.257753849029541
+     ],
+     "probabilities_original_passage": [
+      0.15706467628479004,
+      0.27418193221092224,
+      0.49474871158599854,
+      0.07400471717119217
+     ],
+     "probabilities_counterfactual_passage": [
+      0.18737207353115082,
+      0.22936810553073883,
+      0.29832351207733154,
+      0.2849363088607788
+     ]
+    },
+    "Riiid/kda-scibert-uncased-race": {
+     "p_correct_no_passage": 0.19892728328704834,
+     "p_correct_original_passage": 0.2556518316268921,
+     "p_correct_counterfactual_passage": 0.2529960572719574,
+     "p_counterfactual_target_counterfactual_passage": 0.24907906353473663,
+     "weight": 0.8010727167129517,
+     "predicted_idx_no_passage": 3,
+     "predicted_idx_original_passage": 2,
+     "predicted_idx_counterfactual_passage": 2,
+     "pred_no_passage": "resistances",
+     "pred_original_passage": "voltages",
+     "pred_counterfactual_passage": "voltages",
+     "is_correct_no_passage": false,
+     "is_correct_original_passage": true,
+     "is_correct_counterfactual_passage": true,
+     "follows_counterfactual": false,
+     "baseline_category": "wrong_to_correct",
+     "counterfactual_class": "prior_dependent",
+     "probabilities_no_passage": [
+      0.1897183656692505,
+      0.23349104821681976,
+      0.19892728328704834,
+      0.3778632879257202
+     ],
+     "probabilities_original_passage": [
+      0.24695011973381042,
+      0.24887455999851227,
+      0.2556518316268921,
+      0.24852348864078522
+     ],
+     "probabilities_counterfactual_passage": [
+      0.24907906353473663,
+      0.24814076721668243,
+      0.2529960572719574,
+      0.24978411197662354
+     ]
+    }
+   },
+   "ensemble": {
+    "predicted_idx_no_passage": 2,
+    "predicted_idx_original_passage": 2,
+    "predicted_idx_counterfactual_passage": 0,
+    "is_correct_no_passage": true,
+    "is_correct_original_passage": true,
+    "is_correct_counterfactual_passage": false,
+    "follows_counterfactual": true,
+    "baseline_category": "both_correct",
+    "counterfactual_class": "context_dependent",
+    "p_correct_no_passage": 0.3267532140016556,
+    "p_correct_original_passage": 0.4566897265613079,
+    "p_correct_counterfactual_passage": 0.20013314520474523,
+    "p_counterfactual_target_counterfactual_passage": 0.4202682748436928
+   }
+  }
+ ]
+}
