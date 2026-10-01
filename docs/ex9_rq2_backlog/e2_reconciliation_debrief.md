@@ -91,8 +91,14 @@ and §2.
    answering sentence explicitly retains the gold answer (e.g., items 0, 25, 805, and equivalent
    rows) should correctly be marked as the gold answer". §1 dates the debrief to 2026-09-30, and
    §2 records that no item ids were shown and that annotator 3 did not know which items were
-   disputed. The record above is the project lead's account. Whether a contact on 2026-09-29
-   referred to specific items is not resolved here.
+   disputed. The record above is the project lead's account.
+
+   **Clarification from the project lead (2026-10-02):** there was a brief, separate contact with
+   annotator 3 on 2026-09-29, in which no specific item ids, passage texts or disputed rows were
+   shown or discussed. The 2026-09-29 message in the working session was the project lead's own
+   informal summary and anticipation of the situation, not an item-level review conducted with
+   the annotator. This rests on the project lead's attestation; there is no independent record of
+   the 2026-09-29 contact.
 3. **Return date vs repository date:** returned 2026-09-30 (§5), saved into the repository
    2026-10-02 00:37. This is consistent; it is noted only because the merge used the repository
    copy.
