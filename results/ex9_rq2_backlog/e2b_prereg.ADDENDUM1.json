@@ -1,0 +1,18 @@
+{
+ "what": "Addendum 1 to the E2b pre-registration: the Q1 rules referenced by E2B_ANNOTATOR_GUIDE.md (line 69) are delivered to annotator 4 as a verbatim excerpt file.",
+ "statement": "delivery format only, no rule change, created before any E2b sheet was issued",
+ "recorded_at_utc": "2026-10-01T16:22:44+00:00",
+ "excerpt": {
+  "path": "docs/ex9_rq2_backlog/E2B_Q1_RULES_EXCERPT.md",
+  "sha256": "489bc96e2c94d76aede7a73a12edd1d874e8bda2cb28c993d5db24a8425709e7"
+ },
+ "source": {
+  "path": "docs/ex8_independent_labels/ANNOTATION_GUIDE_RQ2.md",
+  "line_range": [
+   46,
+   103
+  ],
+  "sha256": "c3b59e9afd46b207387e49c713ccaa141c04ad53b87c8ea3119e729a7a89e82c"
+ },
+ "amends": "results/ex9_rq2_backlog/e2b_prereg.LOCK.json (not modified)"
+}

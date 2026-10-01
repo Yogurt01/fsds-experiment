@@ -1,0 +1,27 @@
+{
+ "what": "SHA-256 of the E2b pre-registration (incl. E3 amendment 2), annotator guide, sheet builder, analysis, E3 runner and the scripts they import; fixed after self-tests and before the E2b sheets were issued.",
+ "fixed": "2026-09-29",
+ "recorded_at_utc": "2026-09-29T04:24:15+00:00",
+ "files": {
+  "docs/ex9_rq2_backlog/e2b_preregistration.md": "b5bdb0dd8f32ba74bd3222e5b8708ddfa9faeb20ffa76075b3f6f760c5adf7a3",
+  "docs/ex9_rq2_backlog/E2B_ANNOTATOR_GUIDE.md": "dcf10f7fd19dd4919acafa120761e4e167a0e78511544a83000947d96cb6c424",
+  "code/ex9_rq2_backlog/build_e2b_sheets.py": "e0e8aea36cdb324d1e1b8a947ab0185aa4c715cdc38177fefcff110204b4dfef",
+  "code/ex9_rq2_backlog/e2b_analysis.py": "5ebac3d301a299a7bbe41aa69ec2c1abdf67d7953d04730246cc6239e49722d1",
+  "code/ex9_rq2_backlog/e3_after_e2b.py": "d33875ee9d29234f1575350b5a5f2ca80f0545405e26b0ed2c6d09ae41d7dbdf",
+  "code/ex9_rq2_backlog/e2_analysis.py": "cad845f33672b91817c5b8745a6227672424de0cafc79ce932746abf8bf3a094",
+  "code/ex9_rq2_backlog/e3_two_axis.py": "a21372f723e27dd8f753a6746464cdb3360ee25efdb373aa73cc61ec2c75342a",
+  "results/ex9_rq2_backlog/e2b/e2b_sheets.LOCK.json": "8a2e6c06dbf01866357be49058366596b9d50bdacd939d8e349411170fbc65e7"
+ },
+ "decisions": {
+  "S3_on_q2": "approved, 35 items, rows 122-156",
+  "S3_on_q1": "approved, 35 items, rows 71-105"
+ },
+ "verification": {
+  "build": "Q2 rows 1-121 byte-identical to E2 in frozen columns; Q1 rows 1-70 = E2; S3 identical on both; all annotator fields blank; E2 sheet lock verified",
+  "e2b_analysis_self_test": "gate PASSED (28 neg) / FAILED (5 neg); conflict 30/30 strict; 121 shared rows",
+  "e3_after_e2b_self_test": "joint population 188, unexplored subset 88, sources 55/45/88",
+  "e2_analysis_self_test": "5/5 unchanged"
+ },
+ "e2b_labels_present_at_lock_time": false,
+ "e2b_sheets_issued_at_lock_time": false
+}

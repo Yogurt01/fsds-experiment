@@ -88,10 +88,33 @@ def ipw_rate(verdicts: Dict[int, str], cell_of: Dict[int, str], populations: Dic
                for c, v in covered.items()) / total
 
 
+def scored_verdicts(answers: Dict[int, str], records_path: str) -> Dict[int, str]:
+    """ex8's letter -> verdict mapping, plus amendment 1 (2026-09-29, before scoring).
+
+    A few SciQ items repeat an option string (item 418: a and d are both "microbe"). A letter
+    whose option TEXT equals the target's or the gold's text is scored as that verdict, so the
+    choice between identical options cannot decide the label. No other item is affected.
+    """
+    verdicts = analyse_q2(answers, records_path)["per_item"]
+    with open(resolve_path(records_path), encoding="utf-8") as handle:
+        records = {r["id"]: r for r in json.load(handle)["results"]}
+    norm = lambda text: " ".join(text.lower().split())
+    for item_id, answer in answers.items():
+        if answer == "none" or verdicts[item_id] != "other_option":
+            continue
+        record = records[item_id]
+        chosen = norm(record["options"]["abcd".index(answer)])
+        if chosen == norm(record["options"][record["counterfactual_target_idx"]]):
+            verdicts[item_id] = "target"
+        elif chosen == norm(record["options"][record["answer_idx"]]):
+            verdicts[item_id] = "gold"
+    return verdicts
+
+
 def analyse(q2_path: str, manifest: Dict, records_path: str, ann1: str, ann2: str,
             q1_path: Optional[str] = None, ann1_q1: str = ANN1_Q1, ann2_q1: str = ANN2_Q1) -> Dict:
     answers = read_q2(q2_path)
-    verdicts = analyse_q2(answers, records_path)["per_item"]
+    verdicts = scored_verdicts(answers, records_path)
     overlap = manifest["q2"]["blocks"]["O"]
     cell_of = {int(k): v for k, v in manifest["ipw"]["cell_of"].items()}
     populations = manifest["ipw"]["populations"]
@@ -100,7 +123,7 @@ def analyse(q2_path: str, manifest: Dict, records_path: str, ann1: str, ann2: st
     k2 = score_q2(q2_path, ann2, overlap)
 
     def binary(other: str) -> Optional[Dict]:
-        theirs = analyse_q2(read_q2(other), records_path)["per_item"]
+        theirs = scored_verdicts(read_q2(other), records_path)
         pairs = [("gold" if verdicts[i] == "gold" else "not_gold",
                   "gold" if theirs[i] == "gold" else "not_gold")
                  for i in overlap if i in verdicts and i in theirs]
@@ -249,6 +272,14 @@ def self_test() -> int:
         passed = abs(got - expect) < 1e-12
         ok &= passed
         print(f"{'PASS' if passed else 'FAIL'}  IPW recovers strict share {got:.4f} == {expect:.4f}")
+    # Amendment 1: on item 418 (a and d both "microbe", target = a), d scores as target.
+    dup = scored_verdicts({418: "d", 0: "d"}, EX2_RUN)
+    plain = analyse_q2({418: "d"}, EX2_RUN)["per_item"]
+    passed = dup[418] == "target" and plain[418] == "other_option" and dup[0] == analyse_q2(
+        {0: "d"}, EX2_RUN)["per_item"][0]
+    ok &= passed
+    print(f"{'PASS' if passed else 'FAIL'}  amendment 1: 418 'd' -> {dup[418]} "
+          f"(unamended {plain[418]}); item 0 unaffected")
     return 0 if ok else 1
 
 

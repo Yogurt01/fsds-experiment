@@ -51,8 +51,9 @@ if _CODE_DIR not in sys.path:
     sys.path.insert(0, _CODE_DIR)
 
 from ex8_independent_labels.compare_metrics import (  # noqa: E402
-    analyse_q2, auc, average_ranks, load_metrics, read_q1, read_q2,
+    auc, average_ranks, load_metrics, read_q1, read_q2,
 )
+from ex9_rq2_backlog.e2_analysis import scored_verdicts  # noqa: E402  (amendment 1)
 from utils.paths import ensure_parent  # noqa: E402
 from utils.paths import resolve as resolve_path  # noqa: E402
 
@@ -174,9 +175,9 @@ def evaluate(labels: Dict[int, int], scores: Dict[int, Dict[str, float]], cell_o
 def assemble(e2_q1: str, e2_q2: str, primary_annotator: int, records_path: str = EX2_RUN):
     """Q1 ratings and Q2 verdicts per item: ex8 annotator where ex8 labelled it, else E2."""
     q1_ex8, _ = read_q1(ANN[primary_annotator][0])
-    q2_ex8 = analyse_q2(read_q2(ANN[primary_annotator][1]), records_path)["per_item"]
+    q2_ex8 = scored_verdicts(read_q2(ANN[primary_annotator][1]), records_path)
     q1_e2, _ = read_q1(e2_q1)
-    q2_e2 = analyse_q2(read_q2(e2_q2), records_path)["per_item"]
+    q2_e2 = scored_verdicts(read_q2(e2_q2), records_path)
     q1 = {**q1_e2, **q1_ex8}
     q2 = {**q2_e2, **q2_ex8}
     source = {i: ("ex8" if i in q1_ex8 else "e2", "ex8" if i in q2_ex8 else "e2")
