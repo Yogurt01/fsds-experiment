@@ -1,0 +1,196 @@
+{
+ "banner": "EXPLORATORY -- not the pre-registered E3 (E2 gate FAILED). Does not change the status of H2 or O4. Labels were already analysed in ex8, and H2 was formed on them.",
+ "declared_in": "code/ex9_rq2_backlog/e3_exploratory.py docstring",
+ "configs": {
+  "X2_primary_exploratory": {
+   "n": 100,
+   "n_positive": 24,
+   "n_negative": 76,
+   "auc": {
+    "TWO": {
+     "ipw": 0.7311289885174278,
+     "unweighted": 0.7362938596491229
+    },
+    "KDA_cont": {
+     "ipw": 0.4571108370798034,
+     "unweighted": 0.5279605263157895
+    },
+    "F": {
+     "ipw": 0.515007873282641,
+     "unweighted": 0.5608552631578947
+    },
+    "D": {
+     "ipw": 0.6720139062634641,
+     "unweighted": 0.7549342105263158
+    },
+    "D_prime": {
+     "ipw": 0.4861163629376289,
+     "unweighted": 0.5208333333333334
+    }
+   },
+   "exploratory_reading": {
+    "best_scalar": "D",
+    "diff_ipw": 0.05911508225396367,
+    "diff_bootstrap95": [
+     -0.06809276919403717,
+     0.18877820498132164
+    ],
+    "rule": "SUPPORTED iff AUC(TWO) - AUC(best scalar) >= 0.05 (IPW) and the paired bootstrap lower bound > 0; >= 0.05 with lower bound <= 0 is INCONCLUSIVE; < 0.05 is REJECTED.",
+    "exploratory_pattern": "INCONCLUSIVE"
+   },
+   "kish_ess": 45.834274743818
+  },
+  "X3_conflict_not_target": {
+   "n": 100,
+   "n_positive": 23,
+   "n_negative": 77,
+   "auc": {
+    "TWO": {
+     "ipw": 0.7184357166917555,
+     "unweighted": 0.7250141163184641
+    },
+    "KDA_cont": {
+     "ipw": 0.45327847459653703,
+     "unweighted": 0.5268210050818747
+    },
+    "F": {
+     "ipw": 0.51929750928234,
+     "unweighted": 0.5652173913043478
+    },
+    "D": {
+     "ipw": 0.6650989588713655,
+     "unweighted": 0.7464709203839639
+    },
+    "D_prime": {
+     "ipw": 0.49928515166715715,
+     "unweighted": 0.5341614906832298
+    }
+   },
+   "exploratory_reading": {
+    "best_scalar": "D",
+    "diff_ipw": 0.053336757820390046,
+    "diff_bootstrap95": [
+     -0.07799040167399307,
+     0.18648720346404424
+    ],
+    "rule": "SUPPORTED iff AUC(TWO) - AUC(best scalar) >= 0.05 (IPW) and the paired bootstrap lower bound > 0; >= 0.05 with lower bound <= 0 is INCONCLUSIVE; < 0.05 is REJECTED.",
+    "exploratory_pattern": "INCONCLUSIVE"
+   },
+   "kish_ess": 45.834274743818
+  },
+  "X4_annotator2": {
+   "n": 100,
+   "n_positive": 14,
+   "n_negative": 86,
+   "auc": {
+    "TWO": {
+     "ipw": 0.627545851044976,
+     "unweighted": 0.6877076411960132
+    },
+    "KDA_cont": {
+     "ipw": 0.38158612600832265,
+     "unweighted": 0.5024916943521595
+    },
+    "F": {
+     "ipw": 0.4491931273715495,
+     "unweighted": 0.49335548172757476
+    },
+    "D": {
+     "ipw": 0.5777277792185586,
+     "unweighted": 0.6885382059800664
+    },
+    "D_prime": {
+     "ipw": 0.3985478878297559,
+     "unweighted": 0.4393687707641196
+    }
+   },
+   "exploratory_reading": {
+    "best_scalar": "D",
+    "diff_ipw": 0.0498180718264174,
+    "diff_bootstrap95": [
+     -0.11544422788339481,
+     0.1917546673509974
+    ],
+    "rule": "SUPPORTED iff AUC(TWO) - AUC(best scalar) >= 0.05 (IPW) and the paired bootstrap lower bound > 0; >= 0.05 with lower bound <= 0 is INCONCLUSIVE; < 0.05 is REJECTED.",
+    "exploratory_pattern": "REJECTED"
+   },
+   "kish_ess": 45.834274743818
+  },
+  "X5_excluding_strict": {
+   "n": 91,
+   "n_positive": 22,
+   "n_negative": 69,
+   "auc": {
+    "TWO": {
+     "ipw": 0.7195292714703013,
+     "unweighted": 0.7147562582345192
+    },
+    "KDA_cont": {
+     "ipw": 0.45078148705962645,
+     "unweighted": 0.5428194993412385
+    },
+    "F": {
+     "ipw": 0.5141848390563556,
+     "unweighted": 0.5434782608695652
+    },
+    "D": {
+     "ipw": 0.658658736322238,
+     "unweighted": 0.7397891963109354
+    },
+    "D_prime": {
+     "ipw": 0.4925820752389054,
+     "unweighted": 0.5065876152832675
+    }
+   },
+   "exploratory_reading": {
+    "best_scalar": "D",
+    "diff_ipw": 0.06087053514806329,
+    "diff_bootstrap95": [
+     -0.07303473306326813,
+     0.18657387440581708
+    ],
+    "rule": "SUPPORTED iff AUC(TWO) - AUC(best scalar) >= 0.05 (IPW) and the paired bootstrap lower bound > 0; >= 0.05 with lower bound <= 0 is INCONCLUSIVE; < 0.05 is REJECTED.",
+    "exploratory_pattern": "INCONCLUSIVE"
+   },
+   "kish_ess": 43.42428209919749
+  },
+  "X1_stratum_A_descriptive": {
+   "n": 55,
+   "n_positive": 10,
+   "n_negative": 45,
+   "auc": {
+    "TWO": {
+     "ipw": 0.7088888888888889,
+     "unweighted": 0.7088888888888889
+    },
+    "KDA_cont": {
+     "ipw": 0.6355555555555555,
+     "unweighted": 0.6355555555555555
+    },
+    "F": {
+     "ipw": 0.5822222222222222,
+     "unweighted": 0.5822222222222222
+    },
+    "D": {
+     "ipw": 0.7666666666666667,
+     "unweighted": 0.7666666666666667
+    },
+    "D_prime": {
+     "ipw": 0.5666666666666667,
+     "unweighted": 0.5666666666666667
+    }
+   },
+   "exploratory_reading": {
+    "best_scalar": "D",
+    "diff_ipw": -0.05777777777777782,
+    "diff_bootstrap95": [
+     -0.20736434108527124,
+     0.09178743961352653
+    ],
+    "rule": "SUPPORTED iff AUC(TWO) - AUC(best scalar) >= 0.05 (IPW) and the paired bootstrap lower bound > 0; >= 0.05 with lower bound <= 0 is INCONCLUSIVE; < 0.05 is REJECTED.",
+    "exploratory_pattern": "REJECTED"
+   },
+   "kish_ess": 55.0
+  }
+ }
+}
