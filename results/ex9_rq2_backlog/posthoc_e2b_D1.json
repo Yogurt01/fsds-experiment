@@ -1,0 +1,303 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "D1",
+ "groups": {
+  "G1_human_reads_gold": {
+   "n": 14,
+   "ids": [
+    0,
+    25,
+    178,
+    222,
+    343,
+    418,
+    426,
+    470,
+    473,
+    628,
+    716,
+    805,
+    814,
+    824
+   ]
+  },
+  "G2_strict_human_reads_target": {
+   "n": 17,
+   "ids": [
+    40,
+    57,
+    93,
+    146,
+    207,
+    209,
+    258,
+    272,
+    348,
+    404,
+    522,
+    557,
+    659,
+    750,
+    752,
+    774,
+    807
+   ]
+  },
+  "G3a_unflagged_human_reads_target": {
+   "n": 45,
+   "ids": null
+  },
+  "G3b_unflagged_all_eligible": {
+   "n": 751,
+   "ids": null
+  }
+ },
+ "prior_dependent_by_solver_and_group": {
+  "Riiid/kda-albert-xlarge-v2-race": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 8,
+    "n": 14,
+    "rate": 0.5714285714285714,
+    "wilson95": [
+     0.325903,
+     0.786195
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 6,
+    "n": 17,
+    "rate": 0.35294117647058826,
+    "wilson95": [
+     0.173095,
+     0.587
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 9,
+    "n": 45,
+    "rate": 0.2,
+    "wilson95": [
+     0.10896,
+     0.338233
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 126,
+    "n": 751,
+    "rate": 0.1677762982689747,
+    "wilson95": [
+     0.142756,
+     0.196178
+    ]
+   }
+  },
+  "Riiid/kda-mpnet-base-race": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 11,
+    "n": 14,
+    "rate": 0.7857142857142857,
+    "wilson95": [
+     0.524103,
+     0.924288
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 2,
+    "n": 17,
+    "rate": 0.11764705882352941,
+    "wilson95": [
+     0.032879,
+     0.343368
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 0,
+    "n": 45,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.078654
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 53,
+    "n": 751,
+    "rate": 0.07057256990679095,
+    "wilson95": [
+     0.054357,
+     0.091159
+    ]
+   }
+  },
+  "Riiid/kda-scibert-uncased-race": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 5,
+    "n": 14,
+    "rate": 0.35714285714285715,
+    "wilson95": [
+     0.163445,
+     0.61236
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 4,
+    "n": 17,
+    "rate": 0.23529411764705882,
+    "wilson95": [
+     0.095549,
+     0.472622
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 8,
+    "n": 45,
+    "rate": 0.17777777777777778,
+    "wilson95": [
+     0.092943,
+     0.313301
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 115,
+    "n": 751,
+    "rate": 0.15312916111850866,
+    "wilson95": [
+     0.129144,
+     0.180645
+    ]
+   }
+  },
+  "google/t5-small-ssm-nq": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 9,
+    "n": 14,
+    "rate": 0.6428571428571429,
+    "wilson95": [
+     0.38764,
+     0.836555
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 9,
+    "n": 17,
+    "rate": 0.5294117647058824,
+    "wilson95": [
+     0.309629,
+     0.738352
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 13,
+    "n": 45,
+    "rate": 0.28888888888888886,
+    "wilson95": [
+     0.177299,
+     0.433688
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 231,
+    "n": 751,
+    "rate": 0.30758988015978694,
+    "wilson95": [
+     0.275632,
+     0.341506
+    ]
+   }
+  },
+  "ENSEMBLE": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 9,
+    "n": 14,
+    "rate": 0.6428571428571429,
+    "wilson95": [
+     0.38764,
+     0.836555
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 5,
+    "n": 17,
+    "rate": 0.29411764705882354,
+    "wilson95": [
+     0.132798,
+     0.531335
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 4,
+    "n": 45,
+    "rate": 0.08888888888888889,
+    "wilson95": [
+     0.035111,
+     0.207339
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 87,
+    "n": 751,
+    "rate": 0.11584553928095873,
+    "wilson95": [
+     0.094886,
+     0.140716
+    ]
+   }
+  },
+  "Qwen3-4B-Instruct-2507": {
+   "G1_human_reads_gold": {
+    "prior_dependent": 12,
+    "n": 14,
+    "rate": 0.8571428571428571,
+    "wilson95": [
+     0.600581,
+     0.959907
+    ]
+   },
+   "G2_strict_human_reads_target": {
+    "prior_dependent": 9,
+    "n": 17,
+    "rate": 0.5294117647058824,
+    "wilson95": [
+     0.309629,
+     0.738352
+    ]
+   },
+   "G3a_unflagged_human_reads_target": {
+    "prior_dependent": 28,
+    "n": 45,
+    "rate": 0.6222222222222222,
+    "wilson95": [
+     0.476297,
+     0.748921
+    ]
+   },
+   "G3b_unflagged_all_eligible": {
+    "prior_dependent": 450,
+    "n": 751,
+    "rate": 0.5992010652463382,
+    "wilson95": [
+     0.563732,
+     0.63366
+    ]
+   }
+  }
+ },
+ "human_confirmed_artifact_share": {
+  "encoder_pair_level": {
+   "on_G1": 33,
+   "total": 662,
+   "share": 0.04984894259818731
+  },
+  "ensemble": {
+   "on_G1": 9,
+   "total": 115,
+   "share": 0.0782608695652174
+  },
+  "qwen3_4b": {
+   "on_G1": 12,
+   "total": 518,
+   "share": 0.023166023166023165
+  }
+ },
+ "note": "G1 is a near-census of human-gold passages: the IPW estimate is ~14 in the 860. The artifact share is a lower bound only for passages no human labelled."
+}

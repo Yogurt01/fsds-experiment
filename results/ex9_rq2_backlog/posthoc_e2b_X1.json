@@ -1,0 +1,85 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "X1",
+ "reproduction_ex8_annotator1_unweighted": {
+  "KDA_cont": 0.072,
+  "F": 0.964,
+  "D": 0.868,
+  "D_prime": 0.944
+ },
+ "primary_exploratory": {
+  "n_positive_reads_target": 139,
+  "n_negative_reads_gold": 14,
+  "unweighted": {
+   "KDA_cont": 0.48663926002055496,
+   "F": 0.8967112024665982,
+   "D": 0.854573484069887,
+   "D_prime": 0.8776978417266187
+  },
+  "ipw": {
+   "KDA_cont": 0.4723649695500774,
+   "F": 0.9271141274930257,
+   "D": 0.8537866818021445,
+   "D_prime": 0.8715953392662652
+  },
+  "unweighted_bootstrap95": {
+   "KDA_cont": [
+    0.3235294117647059,
+    0.6255144032921811
+   ],
+   "F": [
+    0.8345679012345679,
+    0.9506172839506173
+   ],
+   "D": [
+    0.7864963503649635,
+    0.9184397163120568
+   ],
+   "D_prime": [
+    0.8127162629757786,
+    0.9366197183098591
+   ]
+  },
+  "ipw_bootstrap95": {
+   "KDA_cont": [
+    0.3017052488540667,
+    0.6170783319601123
+   ],
+   "F": [
+    0.8535797490350459,
+    0.9799358747635671
+   ],
+   "D": [
+    0.7557042312626643,
+    0.9415814093703377
+   ],
+   "D_prime": [
+    0.7743988359122814,
+    0.9508638234709024
+   ]
+  }
+ },
+ "sensitivity_excluding_strict": {
+  "n_positive_reads_target": 122,
+  "n_negative_reads_gold": 1,
+  "unweighted": {
+   "KDA_cont": 0.9098360655737705,
+   "F": 0.9426229508196722,
+   "D": 0.7295081967213115,
+   "D_prime": 0.9098360655737705
+  },
+  "ipw": {
+   "KDA_cont": 0.8518385060082407,
+   "F": 0.9599711729778001,
+   "D": 0.6805370599570729,
+   "D_prime": 0.8924470068464178
+  },
+  "note": "only 1 negative(s): AUC not interpretable"
+ },
+ "excluded_none_readings": [
+  127,
+  571,
+  611
+ ],
+ "caveat": "A failed substitution makes a human read gold AND drives F toward 0, so F and every F-containing metric (D, D') are advantaged by construction on this axis. Positive class = reads target (ex8's orientation)."
+}

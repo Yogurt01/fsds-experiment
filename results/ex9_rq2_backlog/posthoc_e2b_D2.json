@@ -1,0 +1,109 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "D2",
+ "reproduction_ex8_annotator1": {
+  "pairs": 200,
+  "override": 40,
+  "rate": 0.2,
+  "wilson95_unclustered": [
+   0.150451,
+   0.260856
+  ]
+ },
+ "e2b_encoders": {
+  "pairs": 556,
+  "override": 133,
+  "rate": 0.2392086330935252,
+  "wilson95_unclustered": [
+   0.205615,
+   0.276382
+  ],
+  "ipw_rate": 0.19002822562088698,
+  "ipw_cell_bootstrap95": [
+   0.13304008344966176,
+   0.2573095154090414
+  ]
+ },
+ "e2b_per_solver": {
+  "Riiid/kda-albert-xlarge-v2-race": {
+   "pairs": 139,
+   "override": 41,
+   "rate": 0.2949640287769784,
+   "wilson95_unclustered": [
+    0.22549,
+    0.375467
+   ],
+   "ipw_rate": 0.24309315988893834
+  },
+  "Riiid/kda-mpnet-base-race": {
+   "pairs": 139,
+   "override": 7,
+   "rate": 0.050359712230215826,
+   "wilson95_unclustered": [
+    0.024605,
+    0.1003
+   ],
+   "ipw_rate": 0.008590406356900705
+  },
+  "Riiid/kda-scibert-uncased-race": {
+   "pairs": 139,
+   "override": 30,
+   "rate": 0.2158273381294964,
+   "wilson95_unclustered": [
+    0.155572,
+    0.291368
+   ],
+   "ipw_rate": 0.21101719615272516
+  },
+  "google/t5-small-ssm-nq": {
+   "pairs": 139,
+   "override": 55,
+   "rate": 0.39568345323741005,
+   "wilson95_unclustered": [
+    0.318247,
+    0.478731
+   ],
+   "ipw_rate": 0.2974121400849837
+  }
+ },
+ "e2b_qwen3_4b": {
+  "pairs": 139,
+  "override": 83,
+  "rate": 0.5971223021582733,
+  "wilson95_unclustered": [
+   0.514033,
+   0.674988
+  ],
+  "ipw_rate": 0.6108699320437497
+ },
+ "e2b_by_flag": {
+  "strict": {
+   "pairs": 68,
+   "override": 21,
+   "rate": 0.3088235294117647,
+   "wilson95_unclustered": [
+    0.211722,
+    0.42637
+   ]
+  },
+  "any_not_strict": {
+   "pairs": 308,
+   "override": 82,
+   "rate": 0.2662337662337662,
+   "wilson95_unclustered": [
+    0.219972,
+    0.318255
+   ]
+  },
+  "unflagged": {
+   "pairs": 180,
+   "override": 30,
+   "rate": 0.16666666666666666,
+   "wilson95_unclustered": [
+    0.119311,
+    0.227953
+   ]
+  }
+ },
+ "definition": "pairs (human reads TARGET x solver) whose Setting-C class is prior_dependent; ex8's definition, reproduced exactly on annotator 1 (40/200)"
+}

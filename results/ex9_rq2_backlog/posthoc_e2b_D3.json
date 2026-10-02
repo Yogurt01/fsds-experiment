@@ -1,0 +1,222 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "D3",
+ "n_labelled": 156,
+ "crosstabs": {
+  "flag": {
+   "any_not_strict": {
+    "n": 79,
+    "reads_gold": 1,
+    "conflict_yes": 69
+   },
+   "strict": {
+    "n": 30,
+    "reads_gold": 13,
+    "conflict_yes": 20
+   },
+   "unflagged": {
+    "n": 47,
+    "reads_gold": 0,
+    "conflict_yes": 3
+   }
+  },
+  "tier": {
+   "exact": {
+    "n": 146,
+    "reads_gold": 11,
+    "conflict_yes": 89
+   },
+   "morphological": {
+    "n": 2,
+    "reads_gold": 0,
+    "conflict_yes": 1
+   },
+   "partial": {
+    "n": 8,
+    "reads_gold": 3,
+    "conflict_yes": 2
+   }
+  },
+  "e1_class": {
+   "compound_only": {
+    "n": 2,
+    "reads_gold": 0,
+    "conflict_yes": 0
+   },
+   "fragment_only": {
+    "n": 6,
+    "reads_gold": 2,
+    "conflict_yes": 1
+   },
+   "not_strict": {
+    "n": 126,
+    "reads_gold": 1,
+    "conflict_yes": 72
+   },
+   "repairable": {
+    "n": 22,
+    "reads_gold": 11,
+    "conflict_yes": 19
+   }
+  },
+  "strict_has_morphological": {
+   "False": {
+    "n": 135,
+    "reads_gold": 4,
+    "conflict_yes": 74
+   },
+   "True": {
+    "n": 21,
+    "reads_gold": 10,
+    "conflict_yes": 18
+   }
+  },
+  "strict_has_glued": {
+   "False": {
+    "n": 153,
+    "reads_gold": 13,
+    "conflict_yes": 91
+   },
+   "True": {
+    "n": 3,
+    "reads_gold": 1,
+    "conflict_yes": 1
+   }
+  },
+  "strict_has_fragment": {
+   "False": {
+    "n": 144,
+    "reads_gold": 10,
+    "conflict_yes": 85
+   },
+   "True": {
+    "n": 12,
+    "reads_gold": 4,
+    "conflict_yes": 7
+   }
+  },
+  "strict_fragment_only": {
+   "False": {
+    "n": 150,
+    "reads_gold": 12,
+    "conflict_yes": 91
+   },
+   "True": {
+    "n": 6,
+    "reads_gold": 2,
+    "conflict_yes": 1
+   }
+  },
+  "any_matchers": {
+   "fragment": {
+    "n": 28,
+    "reads_gold": 2,
+    "conflict_yes": 18
+   },
+   "fragment+morphological": {
+    "n": 14,
+    "reads_gold": 2,
+    "conflict_yes": 13
+   },
+   "glued": {
+    "n": 7,
+    "reads_gold": 1,
+    "conflict_yes": 3
+   },
+   "glued+morphological": {
+    "n": 2,
+    "reads_gold": 1,
+    "conflict_yes": 2
+   },
+   "morphological": {
+    "n": 56,
+    "reads_gold": 8,
+    "conflict_yes": 52
+   },
+   "morphological+morphological_stem": {
+    "n": 1,
+    "reads_gold": 0,
+    "conflict_yes": 1
+   },
+   "morphological_stem": {
+    "n": 1,
+    "reads_gold": 0,
+    "conflict_yes": 0
+   },
+   "none": {
+    "n": 47,
+    "reads_gold": 0,
+    "conflict_yes": 3
+   }
+  }
+ },
+ "single_feature_rules_for_reads_gold": [
+  {
+   "rule": "flagged_strict",
+   "tp": 13,
+   "fp": 17,
+   "fn": 1,
+   "precision": 0.43333333333333335,
+   "recall": 0.9285714285714286
+  },
+  {
+   "rule": "flagged_any",
+   "tp": 14,
+   "fp": 95,
+   "fn": 0,
+   "precision": 0.12844036697247707,
+   "recall": 1.0
+  },
+  {
+   "rule": "strict & morphological",
+   "tp": 10,
+   "fp": 11,
+   "fn": 4,
+   "precision": 0.47619047619047616,
+   "recall": 0.7142857142857143
+  },
+  {
+   "rule": "strict & glued",
+   "tp": 1,
+   "fp": 2,
+   "fn": 13,
+   "precision": 0.3333333333333333,
+   "recall": 0.07142857142857142
+  },
+  {
+   "rule": "strict & fragment",
+   "tp": 4,
+   "fp": 8,
+   "fn": 10,
+   "precision": 0.3333333333333333,
+   "recall": 0.2857142857142857
+  },
+  {
+   "rule": "strict & E1-repairable",
+   "tp": 11,
+   "fp": 11,
+   "fn": 3,
+   "precision": 0.5,
+   "recall": 0.7857142857142857
+  }
+ ],
+ "single_feature_rules_for_conflict": [
+  {
+   "rule": "flagged_strict",
+   "tp": 20,
+   "fp": 10,
+   "fn": 72,
+   "precision": 0.6666666666666666,
+   "recall": 0.21739130434782608
+  },
+  {
+   "rule": "flagged_any",
+   "tp": 89,
+   "fp": 20,
+   "fn": 3,
+   "precision": 0.8165137614678899,
+   "recall": 0.967391304347826
+  }
+ ],
+ "note": "Only pre-listed single-feature rules; nothing searched or tuned. Unflagged items have no matcher features by construction."
+}
