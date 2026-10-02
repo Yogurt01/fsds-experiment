@@ -36,6 +36,9 @@ different tool; no tool suggested any label.
 - **Prior-override against a human reading: 20.0% [15.0, 26.1].** Where a human confirms the
   counterfactual passage states the counterfactual answer, solvers still answer gold on one pair in
   five. Identical under both annotators. The closed-book NQ-finetuned T5 is worst, at 40%.
+  **Replicated 2026-10-02:** corpus-weighted **19.0% [13.3, 25.7]** with a third rater on 139
+  target passages; Qwen3-4B 61%
+  ([`posthoc_e2b_diagnostics.md`](../ex9_rq2_backlog/posthoc_e2b_diagnostics.md) §D2).
 - **Construction failures are real, and they manufacture `prior_dependent` labels.** In 5 of the 55
   Q2 items the passage still states the gold answer. All five are confirmed by a direct reading of
   the English, with no rater involved. In four of them the original answering clause survives

@@ -208,6 +208,16 @@ substitutions (§B6.6).
 
 ### B4c. On Q2, F does what it claims — and KDA_cont is inverted
 
+> **Correction (2026-10-02).** The `KDA_cont` "inversion" below is a **sampling artifact**. This
+> sample is stratum A, chosen for maximal `KDA_cont`/`F` disagreement. On ex9 E2b's broader sample
+> (annotator 4: 139 target / 14 gold readings, corpus-weighted), `KDA_cont` is at chance, **0.472**
+> [0.302, 0.617], and `F` is 0.927 [0.854, 0.980]. The figures below reproduce exactly before the
+> new ones are computed. `F`'s separation is confounded by failed substitutions: on passages read
+> as the target, every metric is at about 0.5 against the human `conflict` judgement. Sources:
+> [`posthoc_e2b_diagnostics.md`](../ex9_rq2_backlog/posthoc_e2b_diagnostics.md) §X1,
+> [`posthoc_e2b_followup.md`](../ex9_rq2_backlog/posthoc_e2b_followup.md) §X2. The text below is
+> left as originally written.
+
 Separating items the human reads as the CF target from those read as gold:
 
 | Metric | AUC | 95% CI (bootstrap, 2000) |
@@ -268,6 +278,10 @@ context-following, and the only non-circular test here — **F separates the hum
 0.964 while KDA_cont is inverted at 0.072** (§B4c, with the n=5 and shared-cause caveats attached).
 The two dimensions are measuring different things, and each metric wins the one it was built for:
 KDA_cont/D on prior-answerability, F on context-following.
+
+> **Correction (2026-10-02):** the 0.072 above is a stratum-A sampling artifact. On an unselected
+> sample `KDA_cont` is at chance on Q2 (0.472), and `F`'s lead is confounded by failed
+> substitutions. See the note at §B4c.
 
 > **Replication check (Part D).** Annotator 2 reproduces the inconclusive sign test
 > (40/80), F at chance (AUC 0.432, ρ −0.091), and every Q2 figure exactly. It does **not** reproduce

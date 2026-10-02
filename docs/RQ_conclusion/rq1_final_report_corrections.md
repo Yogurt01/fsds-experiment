@@ -37,6 +37,14 @@ field of `results/ex1_reproduce_KDA_pipeline/openbookqa/results_kda_small_obqa_t
 The same recomputation on the SciQ file reproduces [FA] Table 11 exactly (0.397 / 0.044 / 0.256 /
 0.091).
 
+**Rows 22–23 (added 2026-10-02, after the RQ2 ex9 backlog closed).** Neither is yet reflected in
+the main text of `rq1_final_report.md`; the RQ1 conclusions do not depend on either.
+
+| # | Report states | Later source says | Treatment |
+|---|---|---|---|
+| 22 | Final §2.4, Concl. §6: $KDA_{cont}$ Q2 AUC "inverted" at 0.072 / 0.020 | A sampling artifact. The ex8 Q2 sample is stratum A, selected for $KDA_{cont}$/F disagreement. On an unselected sample it is at chance, **0.472** [0.302, 0.617] ([PH] §X1) | Quote as a stratum-A figure only |
+| 23 | Final §2.4, Concl. §6: prior override 40/200 = 20.0% [15.0, 26.1] | **Replicated**: corpus-weighted 19.0% [13.3, 25.7] with a third rater on 139 target passages; Qwen3-4B 61% ([PH] §D2) | Original stands; replication may be cited |
+
 **Note on rows 4, 20 and 21.** The corrected values are from
 `results/ex7_counterfactual_construction/prior_dependence_corrected_sciq.json` (`strict` exclusion
 set, n = 830).
@@ -58,3 +66,4 @@ values (0.4781, AUC 0.536). The current values are in [CM] §6 and [CO] §2.3.
 [RL]: ../ex7_counterfactual_construction/residual_leakage_rescan.md
 [AR]: ../ex8_independent_labels/rq2_annotation_results.md
 [KP]: ../papers/KDA_Paper_Documentation.md
+[PH]: ../ex9_rq2_backlog/posthoc_e2b_diagnostics.md

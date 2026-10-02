@@ -13,6 +13,21 @@ E2 annotator. Outcomes are recorded in §5 (O5) and in the §8 ledger. The repor
 [`../ex9_rq2_backlog/`](../ex9_rq2_backlog/). The body of this document is otherwise left as
 planned.
 
+**Update 2026-10-02 — the ex9 backlog is closed.**
+
+- **E2 gate FAILED** (4 negatives; κ 0.49 / 0.59).
+- **E2b gate FAILED** (14 negatives against the required 20, though κ passed at 0.912 / 0.825).
+- **The pre-registered E3 is BLOCKED.**
+- **O1 is unresolved after two attempts.**
+- **H2 and O4 remain open.**
+
+Post-hoc, non-gated diagnostics on E2b's labels changed none of these verdicts. They replicate
+the prior-override rate and correct one ex8 headline (§3, marked *Correction*). Outcomes are in
+§5 and in the §8 ledger, and the reports are
+[`e2b_gate_result.md`](../ex9_rq2_backlog/e2b_gate_result.md),
+[`posthoc_e2b_diagnostics.md`](../ex9_rq2_backlog/posthoc_e2b_diagnostics.md) and
+[`posthoc_e2b_followup.md`](../ex9_rq2_backlog/posthoc_e2b_followup.md).
+
 **Evidence base.** Four internal reports and their result files. Every figure below was re-derived
 from the underlying JSON before being quoted; none is taken from prose.
 
@@ -159,12 +174,41 @@ negative class is **n = 5**, and `F` shares a common cause with the Q2 label (a 
 leaves the passage nearly unchanged, so the human reads gold *and* `F` is mechanically near zero).
 Q2 as built is therefore a **construction-validity instrument**, not yet a metric discriminator.
 
+> **Correction (2026-10-02, post-hoc X1).** **`KDA_cont`'s 0.072 is a sampling artifact.** Ex8's Q2
+> sample was stratum A, which was *selected* for maximal disagreement between `KDA_cont` and `F`.
+>
+> On E2b's broader, unselected sample (annotator 4; 139 target / 14 gold readings; corpus-weighted),
+> `KDA_cont` sits at **chance, 0.472** [0.302, 0.617]. It is uninformative on this axis, not
+> inverted. The ex8 figures reproduce exactly on annotator 1's labels before the new ones are
+> computed.
+>
+> **`F` still separates the two readings (0.927 [0.854, 0.980]; `D` 0.854), but that lead is
+> confounded by construction.** Restricted to passages read as the target, every metric is at
+> about 0.5 against the human `conflict` judgement (X2). So `F`'s Q2 separation comes from failed
+> substitutions, not from context-following as such.
+>
+> The `D`-leads-Q1 / `F`-leads-Q2 contrast survives in direction. The "inversion" of `KDA_cont`
+> does not ([`posthoc_e2b_diagnostics.md`](../ex9_rq2_backlog/posthoc_e2b_diagnostics.md) §X1,
+> [`posthoc_e2b_followup.md`](../ex9_rq2_backlog/posthoc_e2b_followup.md) §X2).
+
 **Two results that need no metric at all (ESTABLISHED, and the most durable output of ex8):**
 
 - **Human-grounded prior-override: 40/200 pairs = 20.0%** [15.0, 26.1]. Where a human confirms the
   passage states the counterfactual answer, solvers still answer gold on one pair in five. Nothing in
   that chain derives from a metric or a Setting-C label. The per-solver ordering reproduces ex2 §6.3
   exactly, with closed-book NQ-finetuned T5 worst at 40%.
+  - **Replicated (2026-10-02, post-hoc D2): 19.0% [13.3, 25.7], corpus-weighted.** This uses a
+    third rater (annotator 4, E2b) and 139 human-confirmed target passages (556 pairs). The ex8
+    value is reproduced exactly first. Solver ordering is unchanged: mpnet 0.9% and t5 29.7%
+    (IPW).
+  - **The saturated LLM is the extreme case.** **Qwen3-4B overrides a human-confirmed
+    counterfactual on 61%** of passages (IPW 61.1%).
+  - **This looks like prior dominance, not distraction (Q4B).** Qwen3-4B's override rate is the
+    same on clean passages (60.0%) and on passages with residual gold (59.5%). 34 of its 36
+    clean-passage overrides have zero-context P = 1.0 exactly, which is E4's saturation mechanism
+    seen in behaviour.
+  - **The encoders, by contrast, are partly distracted** by residual gold: the ensemble rises
+    from 13% to 19%.
 - **~30% of `prior_dependent` labels in the sample are construction artifacts**: 17/57 pair-level
   [19.5, 42.7], 5 of 16 ensemble-level. Confirmed rater-free in §D6. This is an in-sample figure:
   the sample is the stratum that concentrates failed substitutions, and across the corpus the share
@@ -258,7 +302,8 @@ CONFIRMED / BORDERLINE / SPURIOUS split (16 / 9 / 5) is a single unverified read
 
 | # | Problem | Why it blocks RQ2 |
 |---|---|---|
-| **O1** | **No uncontaminated adjudication instrument exists.** Setting-C labels are circular (§2); Q1 is a `P`-proxy that structurally favours `D` (§3); Q2 has n = 5 negatives and shares a cause with `F` | Without one, no comparison among C-derived candidates is falsifiable |
+| **O1** | **No uncontaminated adjudication instrument exists.** Setting-C labels are circular (§2); Q1 is a `P`-proxy that structurally favours `D` (§3); Q2 has n = 5 negatives and shares a cause with `F`. **Status 2026-10-02: unresolved after two attempts.** E2 FAILED (unstated tie-break rule). E2b FAILED on the count (14 < 20) although its reliability passed (κ 0.912 / 0.825). The limit is the corpus itself: the corpus-wide rate of passages still stating gold is **1.6% [1.0, 2.2], about 14 of 860** (95% range ≈ 9–19), so ≥ 20 negatives is very likely unattainable on SciQ at any annotation budget | Without one, no comparison among C-derived candidates is falsifiable. A future attempt needs a larger or newly constructed item pool, or a different negative class, under its own pre-registration (the human `conflict` judgement is high-yield, but no candidate metric detects it, X2) |
+| **O4 (status)** | Unchanged: **open.** The pre-registered test (E3) is blocked. The only evidence is the exploratory pass ([`e3_exploratory.md`](../ex9_rq2_backlog/e3_exploratory.md)), which gave no support for a two-axis rule over `D` | — |
 | **O2** | **The target is solver-dependent** — cross-solver κ on the Setting-C class is **0.046** | A metric of a *question* is being fitted to a label that is a property of the *solver* |
 | **O3** | **Enrichment is not causation.** Flagged items may simply be more extractive — the passage repeats the gold — and hence differ in prior profile for reasons unrelated to the leak | The 4–5× figure could be confounded; the ~30% artifact claim rests on it |
 | **O4** | **Whether RQ2 has a scalar answer at all is open.** Q1 and Q2 rank the candidates in opposite orders | A one-dimensional metric may be the wrong deliverable |
@@ -365,8 +410,16 @@ not a trend. It should be reported as a mechanism, not a dose-response curve.
 | Tier-1 cannot rank within the C-derived family | **ESTABLISHED** |
 | `F` is at chance against independent Q1 labels (0.490, ρ −0.103) | **ESTABLISHED** (holds under both annotators) |
 | The `F` vs `KDA_cont` head-to-head is inconclusive and not power-limited (41/80, p 0.911) | **ESTABLISHED** |
-| 20.0% human-grounded prior-override [15.0, 26.1] | **ESTABLISHED** (both annotators) |
-| ~30% of `prior_dependent` labels in the Q2 sample are construction artifacts; 6–12% across the corpus | **ESTABLISHED** as an association; rater-free on all 5 items; the corpus share is a lexical lower bound; **causality is O3** |
+| 20.0% human-grounded prior-override [15.0, 26.1] | **ESTABLISHED and REPLICATED.** Corpus-weighted **19.0% [13.3, 25.7]** with a third rater on 139 target passages (post-hoc D2). Qwen3-4B **61%** |
+| ex8 Q2: `KDA_cont` "inverted" at 0.072 | **CORRECTED: sampling artifact.** Ex8's stratum A was selected for `KDA_cont`/`F` disagreement. On E2b's unselected sample `KDA_cont` is at chance (**0.472**) and `F` is 0.927, the latter confounded by failed substitutions (post-hoc X1) |
+| Qwen3-4B's override is prior dominance, not lexical distraction | **SUPPORTED (post-hoc Q4B, descriptive).** 60.0% clean vs 59.5% conflicted. 34/36 clean overrides at P = 1.0. Links E4's mechanism to behaviour. Encoders are partly distracted (13% → 19%) |
+| Corpus figures are robust to construction leaks | **ESTABLISHED, tightened (post-hoc D5).** Excluding the 14 human-confirmed leaks shifts every figure by **≤ 1.16 pp** (lexical exclusion ≤ 1.46 pp). Hard retention 70.4% → 71.2% |
+| Human-confirmed construction failures | **9 consensus items** (0, 25, 222, 343, 470, 628, 716, 805, 814), read as gold by ≥ 2 independent raters; 0, 25, 716 and 805 by 3 of 4 (post-hoc D4). Case studies |
+| Candidate metrics detect within-passage conflict | **NOT SUPPORTED (post-hoc X2).** `F`, `D`, `D′`, `KDA_cont` AUC 0.41–0.63 against human `conflict`, all spanning chance; about 0.5 on reads-target rows. Residual text a human notices is an invisible source of label noise for the P/S/F/D family |
+| E2 gate | **FAILED** (2026-09-29): 4 negatives; κ 0.49 / 0.59. Cause: unstated tie-break rule. Post-hoc reconciliation (12 negatives, κ non-independent) does not change it |
+| E2b gate | **FAILED** (2026-10-02): **14 negatives < 20**; κ **0.912 / 0.825** passed. Issued before the lock commit (PI-attested deviation); returned sheets verified identical to the locked content |
+| Pre-registered E3 | **BLOCKED.** Its runner refused on the E2b result |
+| ~30% of `prior_dependent` labels in the Q2 sample are construction artifacts; 6–12% across the corpus | **ESTABLISHED** as an association; rater-free on all 5 items; the corpus share is a lexical lower bound; **causality is O3**. **Human-confirmed share (post-hoc D1): 5.0% pair-level, 7.8% ensemble**, slightly below the lexical figure because the lexical flag over-counts. On human-confirmed leaks the ensemble labels 64% `prior_dependent`, against 12% unflagged |
 | `(1−P)` annihilates `D` at LLM scale (88.1% exact zeros, AUC 0.600 vs 0.997) | **ESTABLISHED** |
 | Expanded check flags 30/860 (3.5%); 25 invisible to both existing counters; 26 on `exact` | **ESTABLISHED** |
 | Flagged items carry `prior_dependent` at 4–5× the base rate | **ESTABLISHED** as measured; **an association, not shown to be causal (H1 rejected, E1)**. Controls matched on target dose or on extractiveness (plus length and prior) sit at 13.6% `prior_dependent`, against 47.7% on the flagged items |
@@ -376,10 +429,10 @@ not a trend. It should be reported as a mechanism, not a dose-response curve.
 | The 3.5% is a lower bound; CONFIRMED/BORDERLINE/SPURIOUS is one unverified reading | **OPEN** |
 | Setting-C labels are solver properties, not question properties (κ = 0.046) | **OPEN** — largest standing RQ2/RQ3 risk |
 | Leak → `prior_dependent` is causal | **REJECTED (H1, near miss), E1 2026-09-28.** Repair changed **20/42** pair-level `prior_dependent` labels: 0.476 [0.33, 0.62], against the pre-registered 0.50. Both control sets moved 0 pp. The effect is partial and solver-dependent: mpnet 9/11 changed, closed-book t5 3/13 ([`e1_repair_rerun.md`](../ex9_rq2_backlog/e1_repair_rerun.md)) |
-| Dependency is two-dimensional | **HYPOTHESIS (H2)** → E3, pre-registered; blocked on E2 labels |
+| Dependency is two-dimensional | **HYPOTHESIS (H2), OPEN.** E3 is blocked (E2 and E2b gates failed). The exploratory pass found no support for a two-axis rule over `D` (+0.059 IPW [−0.07, +0.19]; `D` ahead unweighted) |
 | The gate's failure is structural | **ESTABLISHED (H3), E4 2026-09-28.** `Σ D / Σ D′` equals the `D′`-weighted mean of `(1−P)` exactly on all five solvers. On Qwen3-4B, 87.9% of items have `P = 1.0`, so every `(1−P)^γ` gives Tier-1 AUC 0.600. The pre-registered rule passed. The five-solver tracking correlation (ρ 0.872) is supportive but ε-sensitive |
-| A semantic residual check raises the 3.5% | **HYPOTHESIS (H4)** → not funded this week; E2 reports the reads-gold rate on unflagged items as a first estimate |
-| E1–E4 | **E1, E4 done** (2026-09-28). **E2 staged**: sheets issued and hash-locked, waiting on the annotator. **E3 pre-registered**: runs only if E2's gate passes |
+| A semantic residual check raises the 3.5% | **HYPOTHESIS (H4)**, not funded. **No sign of non-lexical leaks:** 0/47 unflagged passages read as gold and 3/47 drew a conflict (E2b). `flagged_strict` catches 13 of the 14 gold readings, though only 43% of its flags are real (post-hoc D3) |
+| E1–E4 | **Closed (2026-10-02).** E1 done (H1 rejected, near miss). E4 done (H3 established). E2 FAILED. E2b FAILED. E3 BLOCKED |
 
 ---
 
