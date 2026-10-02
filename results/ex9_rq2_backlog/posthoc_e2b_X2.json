@@ -1,0 +1,110 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC (follow-up suite) -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "X2",
+ "all_156": {
+  "n_positive_conflict_no": 64,
+  "n_negative_conflict_yes": 92,
+  "unweighted": {
+   "KDA_cont": 0.41508152173913043,
+   "F": 0.5475543478260869,
+   "D": 0.453804347826087,
+   "D_prime": 0.5414402173913043
+  },
+  "ipw": {
+   "KDA_cont": 0.5425659374703375,
+   "F": 0.6281493588034933,
+   "D": 0.576124693952684,
+   "D_prime": 0.6229251299726732
+  },
+  "unweighted_bootstrap95": {
+   "KDA_cont": [
+    0.33035714285714285,
+    0.5022823330515638
+   ],
+   "F": [
+    0.4609375,
+    0.6348505434782609
+   ],
+   "D": [
+    0.37067108533554266,
+    0.5428970819500262
+   ],
+   "D_prime": [
+    0.4524590163934426,
+    0.6291630716134599
+   ]
+  },
+  "ipw_bootstrap95": {
+   "KDA_cont": [
+    0.3747114352383575,
+    0.6784621603891298
+   ],
+   "F": [
+    0.4772940074906372,
+    0.7581999499934542
+   ],
+   "D": [
+    0.43170571843845285,
+    0.7008698051490088
+   ],
+   "D_prime": [
+    0.46650554131408783,
+    0.7564136436523329
+   ]
+  }
+ },
+ "reads_target_139": {
+  "n_positive_conflict_no": 60,
+  "n_negative_conflict_yes": 79,
+  "unweighted": {
+   "KDA_cont": 0.42046413502109703,
+   "F": 0.5255274261603375,
+   "D": 0.40949367088607597,
+   "D_prime": 0.520464135021097
+  },
+  "ipw": {
+   "KDA_cont": 0.48114061171354555,
+   "F": 0.5176855752379396,
+   "D": 0.4688771317535135,
+   "D_prime": 0.5160871595190322
+  },
+  "unweighted_bootstrap95": {
+   "KDA_cont": [
+    0.3288135593220339,
+    0.5137254901960784
+   ],
+   "F": [
+    0.4287548138639281,
+    0.6189118034225537
+   ],
+   "D": [
+    0.3170731707317073,
+    0.5037974683544304
+   ],
+   "D_prime": [
+    0.42483660130718953,
+    0.6162196679438059
+   ]
+  },
+  "ipw_bootstrap95": {
+   "KDA_cont": [
+    0.3469303356070015,
+    0.6097224136527888
+   ],
+   "F": [
+    0.3881225376784421,
+    0.6562532241948431
+   ],
+   "D": [
+    0.34574876789315806,
+    0.5922362495901412
+   ],
+   "D_prime": [
+    0.384340796919153,
+    0.647023670821947
+   ]
+  }
+ },
+ "orientation": "positive = conflict no (clean passage), negative = conflict yes",
+ "caveat": "Discussion material only. `conflict` was in no gate. Residual gold that survives substitution depresses F, so F-containing metrics are favoured wherever conflict coincides with a leak; the reads-target restriction removes failed substitutions but not residual mentions."
+}

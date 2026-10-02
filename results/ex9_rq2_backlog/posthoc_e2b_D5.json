@@ -1,0 +1,229 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC (follow-up suite) -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "D5",
+ "reproduction": "30-item lexical (flagged_strict) exclusion reproduces the committed ex7 deltas exactly (asserted)",
+ "exclusion_sets": {
+  "lexical_strict_30": [
+   0,
+   25,
+   40,
+   57,
+   93,
+   146,
+   178,
+   207,
+   209,
+   222,
+   258,
+   272,
+   348,
+   404,
+   418,
+   426,
+   470,
+   473,
+   522,
+   557,
+   628,
+   659,
+   716,
+   750,
+   752,
+   774,
+   805,
+   807,
+   814,
+   824
+  ],
+  "human_confirmed_14": [
+   0,
+   25,
+   178,
+   222,
+   343,
+   418,
+   426,
+   470,
+   473,
+   628,
+   716,
+   805,
+   814,
+   824
+  ],
+  "overlap": [
+   0,
+   25,
+   178,
+   222,
+   418,
+   426,
+   470,
+   473,
+   628,
+   716,
+   805,
+   814,
+   824
+  ]
+ },
+ "per_target_human_confirmed": {
+  "google/t5-small-ssm-nq": {
+   "prior_dependent_rate_all_eligible": {
+    "original": 0.32790697674418606,
+    "corrected": 0.32269503546099293,
+    "delta": -0.005212
+   },
+   "both_correct_prior_dependent_pct": {
+    "original": 63.9073,
+    "corrected": 63.8796,
+    "delta": -0.0277
+   },
+   "context_verified_accuracy_with_fact": {
+    "original": 0.3941860465116279,
+    "corrected": 0.3912529550827423,
+    "delta": -0.002933
+   },
+   "raw_accuracy_with_fact_on_eligible": {
+    "original": 0.6383720930232558,
+    "corrected": 0.6371158392434988,
+    "delta": -0.001256
+   }
+  },
+  "Riiid/kda-albert-xlarge-v2-race": {
+   "prior_dependent_rate_all_eligible": {
+    "original": 0.1930232558139535,
+    "corrected": 0.1867612293144208,
+    "delta": -0.006262
+   },
+   "both_correct_prior_dependent_pct": {
+    "original": 22.293,
+    "corrected": 22.293,
+    "delta": 0.0
+   },
+   "context_verified_accuracy_with_fact": {
+    "original": 0.5662790697674419,
+    "corrected": 0.5602836879432624,
+    "delta": -0.005995
+   },
+   "raw_accuracy_with_fact_on_eligible": {
+    "original": 0.6348837209302326,
+    "corrected": 0.6300236406619385,
+    "delta": -0.00486
+   }
+  },
+  "Riiid/kda-mpnet-base-race": {
+   "prior_dependent_rate_all_eligible": {
+    "original": 0.08255813953488372,
+    "corrected": 0.07092198581560284,
+    "delta": -0.011636
+   },
+   "both_correct_prior_dependent_pct": {
+    "original": 8.1928,
+    "corrected": 7.1078,
+    "delta": -1.085
+   },
+   "context_verified_accuracy_with_fact": {
+    "original": 0.858139534883721,
+    "corrected": 0.8617021276595744,
+    "delta": 0.003563
+   },
+   "raw_accuracy_with_fact_on_eligible": {
+    "original": 0.9058139534883721,
+    "corrected": 0.9042553191489362,
+    "delta": -0.001559
+   }
+  },
+  "Riiid/kda-scibert-uncased-race": {
+   "prior_dependent_rate_all_eligible": {
+    "original": 0.16627906976744186,
+    "corrected": 0.16312056737588654,
+    "delta": -0.003159
+   },
+   "both_correct_prior_dependent_pct": {
+    "original": 30.9804,
+    "corrected": 30.5556,
+    "delta": -0.4248
+   },
+   "context_verified_accuracy_with_fact": {
+    "original": 0.5872093023255814,
+    "corrected": 0.5862884160756501,
+    "delta": -0.000921
+   },
+   "raw_accuracy_with_fact_on_eligible": {
+    "original": 0.6895348837209302,
+    "corrected": 0.6879432624113475,
+    "delta": -0.001592
+   }
+  },
+  "ENSEMBLE_pooled_probability_vote": {
+   "prior_dependent_rate_all_eligible": {
+    "original": 0.13372093023255813,
+    "corrected": 0.12529550827423167,
+    "delta": -0.008425
+   },
+   "both_correct_prior_dependent_pct": {
+    "original": 22.3097,
+    "corrected": 21.7507,
+    "delta": -0.559
+   },
+   "context_verified_accuracy_with_fact": {
+    "original": 0.7848837209302325,
+    "corrected": 0.7860520094562647,
+    "delta": 0.001168
+   },
+   "raw_accuracy_with_fact_on_eligible": {
+    "original": 0.8941860465116279,
+    "corrected": 0.8936170212765957,
+    "delta": -0.000569
+   }
+  }
+ },
+ "max_abs_shift_pp": {
+  "lexical_strict_30": {
+   "prior_dependent_rate_all_eligible": 1.2679,
+   "both_correct_prior_dependent_pct": 1.4596,
+   "context_verified_accuracy_with_fact": 0.7243,
+   "raw_accuracy_with_fact_on_eligible": 0.4763
+  },
+  "human_confirmed_14": {
+   "prior_dependent_rate_all_eligible": 1.1636,
+   "both_correct_prior_dependent_pct": 1.085,
+   "context_verified_accuracy_with_fact": 0.5995,
+   "raw_accuracy_with_fact_on_eligible": 0.486
+  }
+ },
+ "kda_estimators": {
+  "none": {
+   "n_eligible": 860,
+   "kda_cont": 0.4766818871818648,
+   "kda_adjusted_hard": 0.33572649233570956,
+   "kda_adjusted_soft": 0.2640509261652858,
+   "retention_hard": 0.70429882352048,
+   "retention_soft": 0.5539353041634335,
+   "retention_hard_pct": 70.429882352048,
+   "retention_soft_pct": 55.39353041634335
+  },
+  "lexical_strict_30": {
+   "n_eligible": 830,
+   "kda_cont": 0.4751807221961809,
+   "kda_adjusted_hard": 0.33949193530293265,
+   "kda_adjusted_soft": 0.26667808609794114,
+   "retention_hard": 0.7144480393351723,
+   "retention_soft": 0.5612140258245613,
+   "retention_hard_pct": 71.44480393351724,
+   "retention_soft_pct": 56.12140258245613
+  },
+  "human_confirmed_14": {
+   "n_eligible": 846,
+   "kda_cont": 0.47612651376448734,
+   "kda_adjusted_hard": 0.3392268542228898,
+   "kda_adjusted_soft": 0.2664623263542993,
+   "retention_hard": 0.7124720938995764,
+   "retention_soft": 0.5596460576150628,
+   "retention_hard_pct": 71.24720938995765,
+   "retention_soft_pct": 55.96460576150628
+  }
+ },
+ "criterion_checked": "ex7's conclusion: corrected corpus figures move by <= 1.5 pp"
+}

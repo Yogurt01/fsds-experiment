@@ -1,0 +1,257 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC (follow-up suite) -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "D4",
+ "raters_counted": [
+  "ann1",
+  "ann2",
+  "ann3_canonical",
+  "ann4"
+ ],
+ "rule": ">= 2 gold votes among the 4 independent raters",
+ "items_rated": 188,
+ "raters_per_item": {
+  "1": 33,
+  "2": 132,
+  "3": 2,
+  "4": 21
+ },
+ "consensus_ids": [
+  0,
+  25,
+  222,
+  343,
+  470,
+  628,
+  716,
+  805,
+  814
+ ],
+ "n_consensus": 9,
+ "any_gold_vote_rows": [
+  {
+   "item_id": 0,
+   "votes": {
+    "ann1": "gold",
+    "ann2": "gold",
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 4,
+   "n_gold_votes": 3,
+   "flag": "strict",
+   "gold": "oxidants",
+   "target": "Oxygen",
+   "snippet": "Oxygen and Reductants Compounds that are capable of accepting electrons, such as O 2 or F2, are calledoxidants (or oxidizing agents) beca..."
+  },
+  {
+   "item_id": 25,
+   "votes": {
+    "ann1": "gold",
+    "ann2": "gold",
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 4,
+   "n_gold_votes": 3,
+   "flag": "strict",
+   "gold": "immune system",
+   "target": "respiratory system",
+   "snippet": "The CDC estimates that 80 percent of those 60 years and older have one or more chronic disease associated with deficiencies of the immune..."
+  },
+  {
+   "item_id": 178,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 1,
+   "flag": "strict",
+   "gold": "lungs",
+   "target": "ovaries",
+   "snippet": "Pleura of the Ovaries Each lung is enclosed within a cavity that is surrounded by the pleura."
+  },
+  {
+   "item_id": 222,
+   "votes": {
+    "ann1": "gold",
+    "ann2": "none",
+    "ann3_canonical": "none",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "none",
+   "n_independent_raters": 4,
+   "n_gold_votes": 2,
+   "flag": "strict",
+   "gold": "chemical state of solute",
+   "target": "similar state of solute",
+   "snippet": "Many solution properties are dependent upon the chemical identity of the solute."
+  },
+  {
+   "item_id": 343,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "gold",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "target",
+   "n_independent_raters": 2,
+   "n_gold_votes": 2,
+   "flag": "any_not_strict",
+   "gold": "complete and incomplete",
+   "target": "complete and simple",
+   "snippet": "They are called incomplete and complete and simple digestive systems."
+  },
+  {
+   "item_id": 418,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 1,
+   "flag": "strict",
+   "gold": "pathogen",
+   "target": "microbe",
+   "snippet": "A vector is an organism that carries pathogens from one person or animal to another."
+  },
+  {
+   "item_id": 426,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 1,
+   "flag": "strict",
+   "gold": "colony",
+   "target": "community",
+   "snippet": "Colonies may include millions of individual insects."
+  },
+  {
+   "item_id": 470,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "gold",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 2,
+   "flag": "strict",
+   "gold": "vaccine",
+   "target": "infection",
+   "snippet": "Production of Vaccines, Antibiotics, and Hormones Traditional vaccination strategies use weakened or inactive forms of microorganisms or ..."
+  },
+  {
+   "item_id": 473,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 1,
+   "flag": "strict",
+   "gold": "isolated system",
+   "target": "changing system",
+   "snippet": "Although truly isolated systems are not really possible, a sealed, vacuum-insulated reaction flask would come very close."
+  },
+  {
+   "item_id": 628,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "gold",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 2,
+   "flag": "strict",
+   "gold": "arthropod",
+   "target": "sauropod",
+   "snippet": "Traits of arthropods include three body segments, a hard exoskeleton, and jointed appendages."
+  },
+  {
+   "item_id": 716,
+   "votes": {
+    "ann1": "gold",
+    "ann2": "gold",
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 4,
+   "n_gold_votes": 3,
+   "flag": "strict",
+   "gold": "antioxidants",
+   "target": "neurotransmitters",
+   "snippet": "An antioxidant is a molecule that inhibits the oxidation of other molecules."
+  },
+  {
+   "item_id": 805,
+   "votes": {
+    "ann1": "gold",
+    "ann2": "gold",
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 4,
+   "n_gold_votes": 3,
+   "flag": "strict",
+   "gold": "acid",
+   "target": "base",
+   "snippet": "Certain air pollutants form acids when dissolved in water droplets in the air."
+  },
+  {
+   "item_id": 814,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "gold",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 2,
+   "flag": "strict",
+   "gold": "orbit the earth",
+   "target": "overlap the earth",
+   "snippet": "The clear implication is that Earth\u2019s gravitational force causes the Moon to orbit Earth."
+  },
+  {
+   "item_id": 824,
+   "votes": {
+    "ann1": null,
+    "ann2": null,
+    "ann3_canonical": "target",
+    "ann4": "gold"
+   },
+   "ann3_reconciled_not_counted": "gold",
+   "n_independent_raters": 2,
+   "n_gold_votes": 1,
+   "flag": "strict",
+   "gold": "technology",
+   "target": "evolution",
+   "snippet": "That\u2019s because evolution has the goal of solving human problems, so new technologies usually make life better."
+  }
+ ],
+ "note": "Items rated only by annotator 4 (E2b S3 block) can have at most 1 vote and cannot reach consensus by construction."
+}

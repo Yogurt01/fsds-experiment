@@ -1,0 +1,211 @@
+{
+ "banner": "POST-HOC EXPLORATORY DIAGNOSTIC (follow-up suite) -- not pre-registered, not gated. Cannot alter any verdict: E2 FAILED, E2b FAILED, E3 blocked, H2/O4/O1 open.",
+ "check": "Q4B",
+ "split_sizes": {
+  "clean_conflict_no": 60,
+  "conflicted_conflict_yes": 79
+ },
+ "override": {
+  "clean_conflict_no": {
+   "qwen3_4b": {
+    "override": 36,
+    "n": 60,
+    "rate": 0.6,
+    "wilson95": [
+     0.473658,
+     0.714307
+    ],
+    "ipw_rate": 0.6235971571356932
+   },
+   "encoder_ensemble": {
+    "override": 8,
+    "n": 60,
+    "rate": 0.13333333333333333,
+    "wilson95": [
+     0.06914,
+     0.241654
+    ],
+    "ipw_rate": 0.05588891386674506
+   },
+   "kda-albert-xlarge-v2-race": {
+    "override": 17,
+    "n": 60,
+    "rate": 0.2833333333333333,
+    "wilson95": [
+     0.185067,
+     0.407675
+    ],
+    "ipw_rate": 0.24083072506873715
+   },
+   "kda-mpnet-base-race": {
+    "override": 2,
+    "n": 60,
+    "rate": 0.03333333333333333,
+    "wilson95": [
+     0.009189,
+     0.11364
+    ],
+    "ipw_rate": 0.0027667779141953
+   },
+   "kda-scibert-uncased-race": {
+    "override": 8,
+    "n": 60,
+    "rate": 0.13333333333333333,
+    "wilson95": [
+     0.06914,
+     0.241654
+    ],
+    "ipw_rate": 0.2074391741167926
+   },
+   "t5-small-ssm-nq": {
+    "override": 20,
+    "n": 60,
+    "rate": 0.3333333333333333,
+    "wilson95": [
+     0.227291,
+     0.459434
+    ],
+    "ipw_rate": 0.28684570025419776
+   }
+  },
+  "conflicted_conflict_yes": {
+   "qwen3_4b": {
+    "override": 47,
+    "n": 79,
+    "rate": 0.5949367088607594,
+    "wilson95": [
+     0.48473,
+     0.696339
+    ],
+    "ipw_rate": 0.5108695652173914
+   },
+   "encoder_ensemble": {
+    "override": 15,
+    "n": 79,
+    "rate": 0.189873417721519,
+    "wilson95": [
+     0.118581,
+     0.289928
+    ],
+    "ipw_rate": 0.16304347826086957
+   },
+   "kda-albert-xlarge-v2-race": {
+    "override": 24,
+    "n": 79,
+    "rate": 0.3037974683544304,
+    "wilson95": [
+     0.213443,
+     0.412349
+    ],
+    "ipw_rate": 0.2608695652173913
+   },
+   "kda-mpnet-base-race": {
+    "override": 5,
+    "n": 79,
+    "rate": 0.06329113924050633,
+    "wilson95": [
+     0.027334,
+     0.139751
+    ],
+    "ipw_rate": 0.05434782608695652
+   },
+   "kda-scibert-uncased-race": {
+    "override": 22,
+    "n": 79,
+    "rate": 0.27848101265822783,
+    "wilson95": [
+     0.19168,
+     0.385827
+    ],
+    "ipw_rate": 0.2391304347826087
+   },
+   "t5-small-ssm-nq": {
+    "override": 35,
+    "n": 79,
+    "rate": 0.4430379746835443,
+    "wilson95": [
+     0.338676,
+     0.552683
+    ],
+    "ipw_rate": 0.3804347826086957
+   }
+  }
+ },
+ "qwen_zero_context_saturation": {
+  "clean_conflict_no": {
+   "qwen_P_eq_1_among_all": 50,
+   "qwen_P_eq_1_among_overrides": 34,
+   "n": 60,
+   "n_overrides": 36
+  },
+  "conflicted_conflict_yes": {
+   "qwen_P_eq_1_among_all": 71,
+   "qwen_P_eq_1_among_overrides": 45,
+   "n": 79,
+   "n_overrides": 47
+  }
+ },
+ "qwen_by_flag_and_conflict": {
+  "strict|clean_conflict_no": {
+   "override": 4,
+   "n": 8,
+   "rate": 0.5,
+   "wilson95": [
+    0.215213,
+    0.784787
+   ],
+   "ipw_rate": 0.5
+  },
+  "strict|conflicted_conflict_yes": {
+   "override": 5,
+   "n": 9,
+   "rate": 0.5555555555555556,
+   "wilson95": [
+    0.266647,
+    0.811225
+   ],
+   "ipw_rate": 0.5555555555555556
+  },
+  "any_not_strict|clean_conflict_no": {
+   "override": 4,
+   "n": 8,
+   "rate": 0.5,
+   "wilson95": [
+    0.215213,
+    0.784787
+   ],
+   "ipw_rate": 0.5
+  },
+  "any_not_strict|conflicted_conflict_yes": {
+   "override": 42,
+   "n": 69,
+   "rate": 0.6086956521739131,
+   "wilson95": [
+    0.490738,
+    0.715189
+   ],
+   "ipw_rate": 0.6086956521739131
+  },
+  "unflagged|clean_conflict_no": {
+   "override": 28,
+   "n": 44,
+   "rate": 0.6363636363636364,
+   "wilson95": [
+    0.488661,
+    0.762167
+   ],
+   "ipw_rate": 0.6263948080425825
+  },
+  "unflagged|conflicted_conflict_yes": {
+   "override": 0,
+   "n": 1,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.793457
+   ],
+   "ipw_rate": 0.0
+  }
+ },
+ "note": "Override = Setting-C class prior_dependent on a passage a human reads as the target."
+}
